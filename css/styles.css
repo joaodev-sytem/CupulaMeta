@@ -1686,6 +1686,148 @@ html.modo-file .aviso-file__credito {
   font-size: 0.72rem;
 }
 
+/* ---------- Contato flutuante ---------- */
+.contato {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 28px);
+  bottom: clamp(14px, 2.4vw, 28px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--sans);
+}
+
+html.modo-file .contato {
+  display: none;
+}
+
+.contato__opcoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.24s;
+}
+
+.contato--aberto .contato__opcoes {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.contato__link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 56px));
+  padding: 9px 14px 9px 10px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(20, 40, 34, 0.98), rgba(10, 21, 18, 0.98));
+  color: var(--creme);
+  text-decoration: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 236, 220, 0.06);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contato__link:hover {
+  border-color: var(--ouro-claro);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(243, 236, 220, 0.08);
+}
+
+.contato__link-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: rgba(216, 178, 94, 0.12);
+  color: var(--ouro-claro);
+}
+
+.contato__link-icone svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.contato__link-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.contato__link-titulo {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+
+.contato__link-sub {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--creme-suave);
+  overflow-wrap: anywhere;
+}
+
+.contato__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid #f4deaa;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f1d797 0%, #d8b25e 55%, #c19741 100%);
+  color: #171106;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(216, 178, 94, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contato__botao:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+}
+
+.contato__botao:active {
+  transform: translateY(0);
+}
+
+.contato__icone {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.contato__icone--fechar {
+  display: none;
+}
+
+.contato--aberto .contato__icone--chat {
+  display: none;
+}
+
+.contato--aberto .contato__icone--fechar {
+  display: block;
+}
+
 /* ---------- Modal de documentos ---------- */
 .modal {
   width: min(820px, calc(100vw - 24px));
@@ -2235,6 +2377,37 @@ html.modo-file .aviso-file__credito {
 
   .faq__item p {
     padding-right: 0;
+  }
+
+  .contato {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .contato__botao {
+    width: 52px;
+    height: 52px;
+  }
+
+  .contato__icone {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contato__link {
+    width: min(270px, calc(100vw - 28px));
+    min-width: 0;
+    max-width: calc(100vw - 28px);
+    padding: 8px 11px 8px 9px;
+  }
+
+  .contato__link-icone {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contato__link-sub {
+    font-size: 0.68rem;
   }
 }
 

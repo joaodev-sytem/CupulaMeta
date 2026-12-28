@@ -69,7 +69,11 @@ Depois abra `http://localhost:4273` no navegador (ou use `python servidor-local.
    - *Nome de arquivo de celular* (desmarcada por padrão) — renomeia a saída para `IMG_AAAAMMDD_HHMMSS.ext` ou `VID_AAAAMMDD_HHMMSS.ext`; desmarcada, a saída usa `Cúpula Meta 1.ext`, `Cúpula Meta 2.ext`… em ordem.
 4. **Clique em *Limpar tudo*:** os arquivos são processados um por um e saem no mesmo formato enviado. O botão *Download* de cada item libera o arquivo selado individualmente, sem pacote `.zip`.
 
-### 3. Requisitos do navegador
+### 3. Contato
+
+No canto inferior direito há um botão flutuante de chat. Ao clicar (ou tocar), sobem as opções **WhatsApp** — (81) 99802-9204, abre `https://wa.me/5581998029204` em nova aba — e **E-mail** (`mailto:adjobs.suporte@gmail.com`). O botão fecha com outro clique, com `Esc` ou clicando fora. O contato só abre o aplicativo de sua escolha quando você clica; o site continua sem enviar nada sozinho.
+
+### 4. Requisitos do navegador
 
 Chrome, Edge, Firefox ou Safari atuais, com JavaScript, módulos ES e WebAssembly habilitados. O primeiro vídeo da sessão carrega o motor local de vídeo (WebAssembly, cerca de 35 MB) do próprio site; por isso demora um pouco mais e depois fica rápido. Tudo funciona offline depois de a página estar carregada.
 

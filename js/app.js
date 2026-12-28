@@ -29,6 +29,9 @@ const modalVoltar = $('modalVoltar');
 const modalFechar = $('modalFechar');
 const modalRolagem = $('modalRolagem');
 const modalEtiqueta = $('modalEtiqueta');
+const contato = $('contato');
+const contatoBotao = $('contatoBotao');
+const contatoOpcoes = $('contatoOpcoes');
 
 const CODEC_LABELS = {
   h264: 'H.264',
@@ -766,6 +769,18 @@ function modalBack() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Contato flutuante (WhatsApp e e-mail)                               */
+/* ------------------------------------------------------------------ */
+
+function setContato(open) {
+  if (!contato || !contatoBotao) return;
+  contato.classList.toggle('contato--aberto', open);
+  contatoBotao.setAttribute('aria-expanded', open ? 'true' : 'false');
+  contatoBotao.setAttribute('aria-label', open ? 'Fechar opções de contato' : 'Abrir opções de contato');
+  if (contatoOpcoes) contatoOpcoes.setAttribute('aria-hidden', open ? 'false' : 'true');
+}
+
+/* ------------------------------------------------------------------ */
 /* Eventos                                                             */
 /* ------------------------------------------------------------------ */
 
@@ -885,6 +900,29 @@ function bindEvents() {
   modal.addEventListener('close', () => {
     modalStack = [];
   });
+
+  // Contato flutuante: abre/fecha as opções de WhatsApp e e-mail.
+  if (contato && contatoBotao) {
+    contatoBotao.addEventListener('click', () => {
+      setContato(contatoBotao.getAttribute('aria-expanded') !== 'true');
+    });
+    if (contatoOpcoes) {
+      for (const link of contatoOpcoes.querySelectorAll('a')) {
+        link.addEventListener('click', () => setContato(false));
+      }
+    }
+    document.addEventListener('click', (e) => {
+      if (contatoBotao.getAttribute('aria-expanded') !== 'true') return;
+      if (e.target instanceof Node && contato.contains(e.target)) return;
+      setContato(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || contatoBotao.getAttribute('aria-expanded') !== 'true') return;
+      if (modal && modal.open) return;
+      setContato(false);
+      contatoBotao.focus({ preventScroll: true });
+    });
+  }
 }
 
 /* ------------------------------------------------------------------ */
