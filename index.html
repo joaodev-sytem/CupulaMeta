@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!--
+  Cúpula Meta — index.html
+  Removedor local de metadados para imagens e vídeos.
+
+  © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.
+  Reprodução, cópia, modificação ou redistribuição sem autorização expressa é proibida.
+  Créditos e licenças de terceiros: veja a seção "Créditos e licenças" e a pasta vendor/.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cúpula Meta — Removedor local de metadados de fotos e vídeos</title>
+  <meta name="description" content="Remova EXIF, GPS, datas, tags e rastros de câmera de fotos e vídeos direto no navegador, sem upload. Ferramenta local de Dev Vyctor.">
+  <meta name="author" content="Dev Vyctor">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#08110f">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Cúpula Meta — Removedor local de metadados">
+  <meta property="og:description" content="Tire EXIF, GPS, datas, tags e rastros de câmera de fotos e vídeos sem enviar nada para a nuvem. Autoria: Dev Vyctor.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2308110f'/%3E%3Cg fill='none' stroke='%23d8b25e' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 44a20 20 0 0 1 40 0'/%3E%3Cpath d='M20 44a12 12 0 0 1 24 0'/%3E%3Cpath d='M8 44h48M15 50h34'/%3E%3Cpath d='M32 24V15'/%3E%3C/g%3E%3Cpath d='M32 8l4 5-4 5-4-5z' fill='%23f0d592'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /*
+     * Abertura direta por file://: mostra o aviso e NÃO carrega o módulo da aplicação
+     * (evita erros de CORS no console). Em http/https, injeta js/app.js como módulo.
+     */
+    (function () {
+      if (location.protocol === 'file:') {
+        document.documentElement.classList.add('modo-file');
+        return;
+      }
+      var modulo = document.createElement('script');
+      modulo.type = 'module';
+      modulo.src = 'js/app.js';
+      document.head.appendChild(modulo);
+    })();
+  </script>
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+
+  <!-- Aviso exibido apenas quando o index.html é aberto direto do disco (file://). -->
+  <section class="aviso-file" id="avisoFile" aria-labelledby="avisoFileTitulo">
+    <div class="aviso-file__cartao">
+      <svg class="aviso-file__icone" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblema-cupula"></use></svg>
+      <p class="aviso-file__etiqueta">Cúpula Meta · Aviso</p>
+      <h1 class="aviso-file__titulo" id="avisoFileTitulo">Abra o Cúpula Meta por um servidor local</h1>
+      <p class="aviso-file__texto">Este site foi aberto direto do arquivo (<code>file://</code>). Nesse modo o navegador bloqueia módulos, fontes e o motor local de vídeo, então a limpeza não pode funcionar.</p>
+      <ol class="aviso-file__passos">
+        <li>Feche esta aba.</li>
+        <li>Na pasta do Cúpula Meta, dê dois cliques em <strong>Iniciar-Cupula-Meta.bat</strong>.</li>
+        <li>O servidor local abre sozinho o site em <code>http://localhost:4273</code> (se essa porta estiver ocupada, ele usa a próxima livre e abre o endereço certo).</li>
+      </ol>
+      <p class="aviso-file__nota">O <code>.bat</code> usa Python ou Node (o que estiver instalado) e não envia nada para a internet. Se você recebeu só os arquivos do site, é só manter a pasta completa ao lado do <code>.bat</code>.</p>
+      <p class="aviso-file__credito">© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor</p>
+    </div>
+  </section>
+
+  <div class="pagina" id="pagina">
+    <header class="cabecalho">
+      <a class="marca" href="#topo" aria-label="Cúpula Meta — início">
+        <svg class="marca__emblema" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblema-cupula"></use></svg>
+        <span class="marca__texto">
+          <span class="marca__nome">Cúpula Meta</span>
+          <span class="marca__credito">por Dev Vyctor</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#formatos">Formatos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <button type="button" class="nav__botao" data-modal-abrir="ajuda">Ajuda</button>
+      </nav>
+    </header>
+
+    <main id="principal">
+      <!-- HERO -->
+      <section class="hero" id="topo" aria-labelledby="heroTitulo">
+        <div class="hero__texto">
+          <p class="sobretitulo"><span class="sobretitulo__linha" aria-hidden="true"></span>Removedor local de metadados · Fotos e vídeos</p>
+          <h1 class="hero__titulo" id="heroTitulo">Cúpula <em>Meta</em></h1>
+          <p class="hero__linha">Tire EXIF, GPS, datas, tags e rastros de câmera de fotos e vídeos — no mesmo formato enviado, com nome Cúpula Meta numerado (ou nome de arquivo de celular, opcional) e <strong>sem enviar nada para a nuvem</strong>.</p>
+          <ul class="hero__selos" aria-label="Diferenciais">
+            <li><span class="selo__num">0</span><span class="selo__txt">uploads</span></li>
+            <li><span class="selo__num">100%</span><span class="selo__txt">no seu navegador</span></li>
+            <li><span class="selo__num">sem</span><span class="selo__txt">recodificar</span></li>
+          </ul>
+          <div class="hero__chamada">
+            <a class="botao botao--ouro" href="#estudio">Abrir o cofre</a>
+            <button type="button" class="botao botao--linha" data-modal-abrir="ajuda">Ver o que é removido</button>
+          </div>
+        </div>
+        <div class="hero__portal" aria-hidden="true">
+          <svg class="portal" viewBox="0 0 420 420" role="presentation">
+            <defs>
+              <linearGradient id="ouroFio" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0d592"/>
+                <stop offset=".55" stop-color="#d8b25e"/>
+                <stop offset="1" stop-color="#8f7238"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#ouroFio)">
+              <circle cx="210" cy="210" r="204" stroke-width="1" opacity=".5"/>
+              <circle cx="210" cy="210" r="186" stroke-width="1" opacity=".3"/>
+              <circle cx="210" cy="210" r="128" stroke-width="1.2" opacity=".55"/>
+              <circle cx="210" cy="210" r="70" stroke-width="1" opacity=".5"/>
+              <path d="M210 6v408M6 210h408M66 66l288 288M354 66L66 354" stroke-width=".8" opacity=".28"/>
+              <path d="M210 82a128 128 0 0 1 128 128" stroke-width="3" opacity=".9"/>
+              <path d="M210 128a82 82 0 0 1 82 82" stroke-width="2" opacity=".7"/>
+              <path d="M210 82a128 128 0 0 0-128 128" stroke-width="1" opacity=".45"/>
+              <path d="M34 338h352M58 360h304M92 382h236" stroke-width="1.2" opacity=".55"/>
+              <g stroke-width="1.2" opacity=".6">
+                <path d="M210 26l10 14-10 14-10-14z"/>
+                <path d="M394 210l-14 10-14-10 14-10z"/>
+                <path d="M26 210l14-10 14 10-14 10z"/>
+              </g>
+            </g>
+            <g class="portal__giro">
+              <circle cx="210" cy="210" r="168" fill="none" stroke="url(#ouroFio)" stroke-width="1" stroke-dasharray="2 10" opacity=".7"/>
+            </g>
+            <g>
+              <rect x="152" y="152" width="116" height="116" rx="6" transform="rotate(45 210 210)" fill="#0d1a17" stroke="url(#ouroFio)" stroke-width="1.5"/>
+              <rect x="162" y="162" width="96" height="96" rx="4" transform="rotate(45 210 210)" fill="none" stroke="#d8b25e" stroke-width=".8" opacity=".5"/>
+              <text x="210" y="200" text-anchor="middle" fill="#f0d592" font-family="'DM Mono', ui-monospace, monospace" font-size="10" letter-spacing="2.5">CÚPULA</text>
+              <text x="210" y="222" text-anchor="middle" fill="#f3ecdc" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="27">Meta</text>
+              <text x="210" y="240" text-anchor="middle" fill="#d8b25e" font-family="'DM Mono', ui-monospace, monospace" font-size="8" letter-spacing="2">100% LOCAL</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <div class="divisor" aria-hidden="true"><span></span><i></i><span></span></div>
+
+      <!-- ESTÚDIO -->
+      <section class="estudio" id="estudio" aria-labelledby="estudioTitulo">
+        <div class="estudio__cabeca">
+          <p class="etiqueta">O cofre</p>
+          <h2 class="secao__titulo" id="estudioTitulo">Traga os arquivos. <em>Feche a porta.</em></h2>
+          <p class="secao__linha">Tudo acontece nesta aba: os arquivos entram, os metadados saem e você leva as versões seladas. Nenhum byte sai do seu dispositivo.</p>
+        </div>
+
+        <div class="estudio__opcoes" role="group" aria-label="Opções de limpeza">
+          <label class="opcao">
+            <input type="checkbox" id="opcaoOrientacao" checked>
+            <span class="opcao__caixa" aria-hidden="true"></span>
+            <span class="opcao__texto">
+              <span class="opcao__titulo">Corrigir orientação EXIF</span>
+              <span class="opcao__desc">Girada? A rotação entra nos pixels (JPEG sem perda; WebP girado é regravado em WebP, qualidade 95%) antes de o EXIF sair.</span>
+            </span>
+          </label>
+          <label class="opcao">
+            <input type="checkbox" id="opcaoNomeCelular">
+            <span class="opcao__caixa" aria-hidden="true"></span>
+            <span class="opcao__texto">
+              <span class="opcao__titulo">Nome de arquivo de celular</span>
+              <span class="opcao__desc">Renomeia a saída para IMG_AAAAMMDD_HHMMSS.ext ou VID_AAAAMMDD_HHMMSS.ext — só o nome, sem inventar EXIF.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Adicionar fotos e vídeos para limpar: clique, pressione Enter ou arraste arquivos aqui">
+          <input type="file" id="entradaArquivos" class="visualmente-oculto" multiple tabindex="-1" accept=".jpg,.jpeg,.jfif,.png,.apng,.webp,.gif,.mp4,.m4v,.mov,.webm,.mkv,image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm,video/x-matroska">
+          <div class="dropzone__moldura">
+            <svg class="dropzone__icone" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M10 44a22 22 0 0 1 44 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M18 44a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+              <path d="M6 44h52M12 50h40" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+              <path d="M32 40V20M24 28l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="dropzone__titulo">Arraste fotos ou vídeos para a Cúpula</p>
+            <p class="dropzone__sub">ou cole com <kbd>Ctrl</kbd> + <kbd>V</kbd> · <span>nada sai deste dispositivo</span></p>
+            <span class="botao botao--ouro dropzone__botao">Escolher arquivos</span>
+            <p class="dropzone__formatos">JPG · PNG/APNG · WebP · GIF · MP4 · M4V · MOV · WebM · MKV · até 100 MB (imagem) ou 500 MB (vídeo)</p>
+          </div>
+        </div>
+
+        <div class="estudio__barra">
+          <p class="estudio__resumo" id="resumoFila" aria-live="polite">Nenhum arquivo na fila.</p>
+          <div class="estudio__acoes">
+            <button type="button" class="botao botao--ouro" id="btnLimparTudo" disabled>Limpar tudo</button>
+            <button type="button" class="botao botao--fantasma" id="btnLimparFila" disabled>Limpar fila</button>
+          </div>
+        </div>
+
+        <ul class="fila" id="fila" aria-label="Fila de arquivos"></ul>
+
+        <p class="estudio__nota">Os vídeos usam um motor local de vídeo (WebAssembly, cerca de 35 MB) carregado do próprio site só na primeira vez da sessão. Por isso o primeiro vídeo demora um pouco mais — e continua sem upload.</p>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="secao como" id="como-funciona" aria-labelledby="comoTitulo">
+        <div class="secao__cabeca">
+          <p class="etiqueta">Ritual em três tempos</p>
+          <h2 class="secao__titulo" id="comoTitulo">Como a cúpula <em>trabalha</em></h2>
+        </div>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">01</span>
+            <h3 class="passo__titulo">Entrega local</h3>
+            <p>Você solta os arquivos aqui ou escolhe pelo botão. Eles são lidos na memória do navegador. Não há conta, login, fila em servidor nem upload.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">02</span>
+            <h3 class="passo__titulo">Inspeção e remoção</h3>
+            <p>O Cúpula Meta mostra o que encontrou em cada arquivo e retira os metadados no nível do contêiner: segmentos, blocos, caixas e tags. As mídias não passam por recompressão, exceto WebP com orientação EXIF, que é girado e regravado em WebP.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__num" aria-hidden="true">03</span>
+            <h3 class="passo__titulo">Selo e saída</h3>
+            <p>O arquivo limpo sai no mesmo formato enviado e com o nome Cúpula Meta numerado em ordem (Cúpula Meta 1, 2, 3…) — ou com nome de arquivo de celular, se a opção estiver marcada. Nada de EXIF fabricado. Baixe cada arquivo pelo botão Download.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- FORMATOS -->
+      <section class="secao formatos" id="formatos" aria-labelledby="formatosTitulo">
+        <div class="secao__cabeca">
+          <p class="etiqueta">O que entra e o que sai</p>
+          <h2 class="secao__titulo" id="formatosTitulo">Formatos, limites e <em>letras miúdas</em></h2>
+          <p class="secao__linha">O reconhecimento é feito pela assinatura real do arquivo, não pela extensão. Renomear um HEIC para .jpg não engana a cúpula.</p>
+        </div>
+        <div class="formatos__grade">
+          <article class="cartao-formato">
+            <header class="cartao-formato__topo">
+              <span class="cartao-formato__icone" aria-hidden="true">IMG</span>
+              <div>
+                <h3 class="cartao-formato__titulo">Imagens</h3>
+                <p class="cartao-formato__limite">Até 100 MB por arquivo</p>
+              </div>
+            </header>
+            <ul class="lista-marcada">
+              <li><strong>JPG / JPEG</strong> — remove EXIF (aparelho, data, GPS), XMP, perfil ICC, IPTC/Photoshop, JUMBF/C2PA (APP11), comentários, miniaturas e dados após o fim. Se havia orientação EXIF, ela é aplicada no domínio DCT pelo jpegtran, sem recodificar.</li>
+              <li><strong>PNG / APNG</strong> — remove EXIF, textos (incluindo XMP), JUMBF/C2PA (caBX), perfil ICC, gama/cor, densidade, data e chunks desconhecidos; mantém a animação.</li>
+              <li><strong>WebP</strong> — remove EXIF, XMP, ICCP, JUMBF/C2PA e chunks desconhecidos. Com orientação EXIF diferente de 1, é girado e regravado em WebP (qualidade 95%) para manter o formato e a posição.</li>
+              <li><strong>GIF</strong> — remove comentários e extensões de aplicação (XMP, ICC, JUMBF/C2PA e outras), preservando quadros e loop.</li>
+            </ul>
+          </article>
+          <article class="cartao-formato">
+            <header class="cartao-formato__topo">
+              <span class="cartao-formato__icone" aria-hidden="true">VID</span>
+              <div>
+                <h3 class="cartao-formato__titulo">Vídeos</h3>
+                <p class="cartao-formato__limite">Até 500 MB por arquivo</p>
+              </div>
+            </header>
+            <ul class="lista-marcada">
+              <li><strong>MP4 / M4V / MOV</strong> — remove tags (título, artista, localização, datas, software), capítulos, XMP, JUMBF/C2PA e outras caixas uuid, caixas udta/meta, SEI de codificador (x264/x265), nome do compressor, identificador de fornecedor (vendor) e marcador técnico AAC.</li>
+              <li><strong>WebM / MKV</strong> — remove título, datas, aplicativos de mixagem/escrita, IDs, Tags, Capítulos, Anexos e marcador AAC, sem mover os dados das mídias.</li>
+              <li><strong>Sempre sem recodificar</strong> — remux com cópia de fluxo: ficam o primeiro vídeo e o primeiro áudio; faixas extras, legendas e capítulos saem. A rotação de vídeo é preservada.</li>
+              <li><strong>Saída</strong> — cada arquivo sai no mesmo formato enviado (MP4, M4V, MOV, WebM ou MKV), sem recodificar. Arquivos de câmera em HEVC continuam HEVC.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="formatos__avisos">
+          <div class="aviso-caixa">
+            <h3 class="aviso-caixa__titulo">Ainda não suportados</h3>
+            <p>HEIC/HEIF, AVIF, SVG, TIFF, BMP, 3GP, AVI, WMV, FLV e MPEG. Eles são recusados com aviso e não são processados.</p>
+          </div>
+          <div class="aviso-caixa">
+            <h3 class="aviso-caixa__titulo">Limites honestos</h3>
+            <p>Marcas-d'água e dados escondidos no pixel (esteganografia) não são removidos. Tirar o perfil ICC pode mudar a cor em programas que usam perfis fora do sRGB. Faça backup dos originais e confira o resultado antes de compartilhar.</p>
+          </div>
+          <div class="aviso-caixa">
+            <h3 class="aviso-caixa__titulo">Mesmo formato, nome à escolha</h3>
+            <p>Os arquivos saem no mesmo formato enviado. Por padrão, recebem o nome Cúpula Meta numerado em ordem (Cúpula Meta 1, Cúpula Meta 2…). Com a opção Nome de arquivo de celular marcada, saem como IMG_AAAAMMDD_HHMMSS.ext ou VID_AAAAMMDD_HHMMSS.ext. O Cúpula Meta não cria EXIF, GPS, data ou aparelho falsos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACIDADE EM RESUMO -->
+      <section class="secao privacidade" aria-labelledby="privacidadeTitulo">
+        <div class="privacidade__caixa">
+          <div>
+            <p class="etiqueta">Privacidade por desenho</p>
+            <h2 class="secao__titulo" id="privacidadeTitulo">O que entra no cofre <em>não sai dele</em></h2>
+            <p class="secao__linha">Sem upload, sem conta, sem cookies de rastreamento, sem analytics, sem anúncios. Seus arquivos são lidos e reescritos na memória do navegador e baixados diretamente para o seu dispositivo.</p>
+          </div>
+          <ul class="selos-privacidade">
+            <li><span class="selos-privacidade__num">0</span><span>requisições com seus arquivos</span></li>
+            <li><span class="selos-privacidade__num">0</span><span>cookies ou rastreadores</span></li>
+            <li><span class="selos-privacidade__num">0</span><span>arquivos guardados após fechar a aba</span></li>
+          </ul>
+        </div>
+        <p class="privacidade__links">Leia a <button type="button" class="link-doc" data-modal-abrir="privacidade">Política de Privacidade</button> e os <button type="button" class="link-doc" data-modal-abrir="termos">Termos de Uso</button>.</p>
+      </section>
+
+      <!-- DÚVIDAS -->
+      <section class="secao duvidas" id="duvidas" aria-labelledby="duvidasTitulo">
+        <div class="secao__cabeca">
+          <p class="etiqueta">Perguntas diretas</p>
+          <h2 class="secao__titulo" id="duvidasTitulo">Dúvidas <em>frequentes</em></h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Meus arquivos são enviados para algum lugar?</summary>
+            <p>Não. O Cúpula Meta é um site estático que roda inteiro no seu navegador. Os arquivos são lidos da sua pasta, processados na memória do dispositivo e devolvidos como download. Nenhum servidor do Cúpula Meta recebe mídia — de fato, o processamento funciona até sem internet depois de a página estar aberta.</p>
+          </details>
+          <details class="faq__item">
+            <summary>A qualidade da foto ou do vídeo muda?</summary>
+            <p>Não há recompressão. Em JPEG, os segmentos de metadados são retirados e a imagem codificada continua a mesma; quando há orientação EXIF, a rotação é feita no domínio DCT pelo jpegtran, sem recodificar. Em fotos cujo tamanho não é múltiplo do bloco MCU do JPEG, o jpegtran faz um ajuste mínimo de borda para girar — o app avisa quando isso acontece. PNG, WebP e GIF só perdem blocos de metadados; a exceção é o WebP com orientação EXIF, que é girado e regravado em WebP (qualidade 95%) para manter o formato. Vídeos são remuxados com cópia de fluxo, sem recodificar vídeo nem áudio.</p>
+          </details>
+          <details class="faq__item">
+            <summary>O que exatamente sai dos arquivos?</summary>
+            <p>Em imagens: EXIF (incluindo GPS, aparelho e data), XMP, IPTC, JUMBF/C2PA, perfil ICC, comentários, miniaturas, textos em PNG, chunks desconhecidos e dados anexados após o fim. Em vídeos: tags globais e de faixa, localização, capítulos, XMP, JUMBF/C2PA e outras caixas uuid, udta/meta, identificador de fornecedor (vendor), Tags/Capítulos/Anexos do WebM/MKV, SEI de codificador (x264/x265) e marcador técnico AAC. O detalhamento por formato está em <button type="button" class="link-doc" data-modal-abrir="ajuda">Ajuda e formatos</button>.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Por que o primeiro vídeo demora mais?</summary>
+            <p>O motor local de vídeo (FFmpeg compilado para WebAssembly, cerca de 35 MB) é carregado do próprio site quando o primeiro vídeo é processado e fica pronto para os próximos na mesma sessão. Esse carregamento é local: o arquivo do motor faz parte da pasta <code>vendor/</code> do projeto.</p>
+          </details>
+          <details class="faq__item">
+            <summary>O que o Cúpula Meta não remove?</summary>
+            <p>Marcas-d'água visíveis ou invisíveis, esteganografia e qualquer informação codificada dentro dos pixels ou do áudio não são removidas. Formatos fora da lista não são aceitos. Em imagens, a retirada do perfil ICC pode alterar a cor em softwares que dependem dele para cores fora do sRGB. Anonimato absoluto não existe: confira sempre o resultado antes de publicar.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Preciso instalar alguma coisa?</summary>
+            <p>Para usar, não: basta um navegador atualizado com WebAssembly (Chrome, Edge, Firefox, Safari). Se você baixou o projeto, abra pelo atalho <strong>Iniciar-Cupula-Meta.bat</strong>, que sobe um servidor local e abre o site em <code>http://localhost:4273</code> (ou na próxima porta livre, se a 4273 estiver em uso). Abrir o <code>index.html</code> direto (file://) não funciona e mostra um aviso.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Quem fez o Cúpula Meta?</summary>
+            <p>Autoria e titularidade de <strong>Dev Vyctor</strong>. O projeto usa componentes livres de terceiros — FFmpeg/FFmpeg.wasm, jpegtran-js/IJG e fontes com licença SIL OFL — que são creditados em <button type="button" class="link-doc" data-modal-abrir="creditos">Créditos e licenças</button>. O uso do site é permitido; copiar ou redistribuir o projeto sem autorização expressa não é.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Como o Cúpula Meta trata meus dados?</summary>
+            <p>Ele não coleta dados pessoais: sem contas, sem cookies próprios, sem analytics. A fila de arquivos vive apenas na memória da aba e desaparece ao recarregar ou fechar. Veja os detalhes na <button type="button" class="link-doc" data-modal-abrir="privacidade">Política de Privacidade</button>.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__topo">
+        <div class="rodape__marca">
+          <svg class="rodape__emblema" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblema-cupula"></use></svg>
+          <div>
+            <p class="rodape__nome">Cúpula Meta</p>
+            <p class="rodape__frase">Metadados fora. O arquivo fica.</p>
+          </div>
+        </div>
+        <nav class="rodape__links" aria-label="Documentos e ajuda">
+          <button type="button" data-modal-abrir="termos">Termos de Uso</button>
+          <button type="button" data-modal-abrir="privacidade">Privacidade</button>
+          <button type="button" data-modal-abrir="creditos">Créditos e licenças</button>
+          <button type="button" data-modal-abrir="ajuda">Ajuda</button>
+        </nav>
+      </div>
+      <div class="rodape__base">
+        <p>© 2026 Cúpula Meta · Autoria e titularidade: <strong>Dev Vyctor</strong> · Uso permitido, cópia proibida.</p>
+        <p class="rodape__licenca">Licença Cúpula Meta 1.0 — veja o arquivo <code>LICENSE</code>. Componentes de terceiros mantêm suas próprias licenças.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL DE DOCUMENTOS (pilha: Voltar e X sobem um nível; no primeiro, fecham) -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitulo">
+    <div class="modal__moldura">
+      <header class="modal__topo">
+        <button type="button" class="modal__voltar" id="modalVoltar" aria-label="Voltar um nível">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voltar</span>
+        </button>
+        <p class="modal__etiqueta" id="modalEtiqueta">Cúpula Meta · documento</p>
+        <button type="button" class="modal__fechar" id="modalFechar" aria-label="Fechar ou voltar um nível">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="modal__rolagem" id="modalRolagem" tabindex="-1">
+        <article class="documento" data-documento="termos" hidden>
+          <h2 class="documento__titulo" id="doc-termos-titulo">Termos de Uso</h2>
+          <p class="documento__vigencia">Vigência: 28 de dezembro de 2026 · Cúpula Meta · Autoria e titularidade: Dev Vyctor</p>
+          <p class="documento__abertura">Estes Termos regem o uso do Cúpula Meta, um utilitário local que remove metadados de imagens e vídeos dentro do seu próprio navegador. Ao usar o site, você declara ter lido e aceito estas condições.</p>
+
+          <h3>1. O que o Cúpula Meta é</h3>
+          <p>O Cúpula Meta é uma ferramenta de uso pessoal e profissional que lê arquivos escolhidos por você, retira metadados conhecidos dos formatos suportados e devolve os arquivos limpos para download. Todo o processamento ocorre no seu dispositivo. O projeto é estático e não mantém servidores com os seus arquivos.</p>
+
+          <h3>2. Uso por conta e risco</h3>
+          <p>O Cúpula Meta é fornecido <strong>“no estado em que se encontra”</strong> e <strong>“conforme disponível”</strong>, sem garantias de qualquer natureza, expressas ou implícitas, incluindo, sem limitação, garantias de adequação a um propósito específico, disponibilidade, ausência de erros, preservação de resultados ou não violação de direitos de terceiros.</p>
+          <p>Você usa a ferramenta por sua conta e risco. Na máxima extensão permitida pela legislação aplicável, o autor e titular não respondem por perdas, danos diretos ou indiretos, lucros cessantes, vazamento de dados, perda de arquivos, corrupção de mídia, alteração de cores, ou quaisquer consequências decorrentes do uso, da confiança depositada ou da impossibilidade de uso do Cúpula Meta — mesmo que alertado sobre a possibilidade de tais danos.</p>
+          <p><strong>Mantenha sempre uma cópia dos arquivos originais</strong> e confira o resultado (imagem, vídeo e metadados) antes de compartilhar ou publicar.</p>
+
+          <h3>3. Sua responsabilidade sobre os arquivos</h3>
+          <p>Ao processar um arquivo, você declara que tem o direito de fazê-lo. Você é o único responsável pelo uso dos arquivos limpos e por eventuais direitos autorais, de imagem, privacidade ou outros direitos de terceiros envolvidos. Não use o Cúpula Meta para ocultar provas, praticar fraudes, assediar pessoas, violar direitos autorais ou cometer qualquer ato ilícito.</p>
+          <p>O Cúpula Meta remove metadados técnicos; ele <strong>não altera</strong> a autoria, os direitos autorais nem as licenças dos conteúdos processados, e não remove marcas-d'água visíveis ou invisíveis, esteganografia ou dados embutidos nos pixels e no áudio. A ausência de metadados não garante anonimato.</p>
+
+          <h3>4. Propriedade intelectual e licença</h3>
+          <p>O nome <strong>Cúpula Meta</strong>, a identidade visual, o texto, o design, o código-fonte e a documentação deste projeto são de autoria e titularidade de <strong>Dev Vyctor</strong>, com direitos reservados nos termos da lei de direitos autorais aplicável (Lei nº 9.610/1998 no Brasil).</p>
+          <p>É concedida permissão para <strong>usar</strong> o site e o projeto para processar arquivos próprios ou autorizados, bem como para manter uma cópia para uso pessoal. <strong>Não</strong> é permitida, sem autorização prévia e expressa e por escrito do autor, a cópia, reprodução, modificação, tradução, redistribuição, publicação, sublicenciamento, venda, aluguel, hospedagem pública ou criação de obras derivadas do projeto, de partes substanciais dele ou de sua identidade visual — ainda que com atribuição. A cópia ou o plágio, inclusive por sistemas automatizados, é vedado.</p>
+          <p>Isso vale para o código e os materiais do Cúpula Meta. Os componentes de terceiros incluídos no projeto (FFmpeg.wasm, jpegtran-js/IJG e fontes) permanecem sob suas próprias licenças livres, creditadas em <button type="button" class="link-doc" data-modal-abrir="creditos">Créditos e licenças</button>, e o arquivo <code>LICENSE</code> traz a íntegra da Licença Cúpula Meta 1.0 — Uso Permitido, Cópia Proibida.</p>
+
+          <h3>5. Privacidade e dados pessoais</h3>
+          <p>O Cúpula Meta não coleta, não transmite e não armazena os seus arquivos nem dados pessoais. O tratamento de dados segue a <button type="button" class="link-doc" data-modal-abrir="privacidade">Política de Privacidade</button>, que faz parte destes Termos.</p>
+
+          <h3>6. Limites da limpeza</h3>
+          <p>Os formatos suportados, os metadados removidos e as limitações conhecidas estão descritos em <button type="button" class="link-doc" data-modal-abrir="ajuda">Ajuda e formatos</button>. Exemplos de limites: formatos não suportados são recusados; imagens ou vídeos acima de 100 MB / 500 MB não são aceitos; a remoção do perfil ICC pode alterar a exibição de cores em softwares que dependem dele; o jpegtran pode ajustar minimamente a borda de JPEGs que não são múltiplos do bloco MCU ao girar.</p>
+
+          <h3>7. Disponibilidade e alterações</h3>
+          <p>O projeto pode ser alterado, atualizado ou descontinuado a qualquer momento, sem aviso prévio. Estes Termos podem ser revisados; a data de vigência indicada no topo será atualizada. O uso continuado após uma mudança representa concordância com a versão vigente.</p>
+
+          <h3>8. Legislação e foro</h3>
+          <p>Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro do domicílio do autor para dirimir controvérsias, com renúncia a qualquer outro, por mais privilegiado que seja, ressalvadas as hipóteses legais de competência absoluta.</p>
+
+          <h3>9. Contato</h3>
+          <p>Dúvidas sobre estes Termos ou pedidos de autorização de uso devem ser dirigidos a <strong>Dev Vyctor</strong>, pelos canais informados no repositório ou na publicação oficial do projeto.</p>
+
+          <p class="documento__fim">© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.</p>
+        </article>
+
+        <article class="documento" data-documento="privacidade" hidden>
+          <h2 class="documento__titulo" id="doc-privacidade-titulo">Política de Privacidade</h2>
+          <p class="documento__vigencia">Vigência: 28 de dezembro de 2026 · Cúpula Meta · Autoria e titularidade: Dev Vyctor</p>
+          <p class="documento__abertura">Em resumo: o Cúpula Meta não quer os seus dados. Ele funciona inteiramente no seu navegador e não envia os seus arquivos para lugar nenhum.</p>
+
+          <h3>1. Quais dados o Cúpula Meta coleta</h3>
+          <p><strong>Nenhum.</strong> O site não tem cadastro, login, área de conta, banco de dados, formulário de contato, análise de tráfego, cookies próprios, pixels de rastreamento ou anúncios. Não coletamos nome, e-mail, IP, localização ou identificadores de dispositivo.</p>
+
+          <h3>2. O que acontece com os seus arquivos</h3>
+          <p>Quando você adiciona uma foto ou um vídeo, o navegador lê o arquivo diretamente da sua pasta para a memória da aba. A inspeção e a limpeza são executadas por código do próprio site (JavaScript e WebAssembly) no seu dispositivo. As versões limpas são criadas em memória e baixadas por você. Em nenhum momento o conteúdo dos arquivos trafega para servidores do Cúpula Meta ou de terceiros.</p>
+          <p>O motor local de vídeo e o jpegtran são carregados como arquivos estáticos do próprio projeto (pasta <code>vendor/</code>), não de CDNs externas. As fontes também são locais (pasta <code>assets/fonts/</code>). Depois de o site estar carregado, o processamento continua funcionando sem conexão com a internet.</p>
+
+          <h3>3. Fila, preferências e armazenamento</h3>
+          <p>A fila de arquivos e as opções marcadas existem apenas na memória da página. Ao recarregar, fechar a aba ou fechar o navegador, os arquivos e a fila desaparecem; não gravamos nada em <code>localStorage</code>, <code>IndexedDB</code> ou cookies. Os arquivos baixados ficam na pasta de downloads que você escolher (ou na pasta padrão do navegador), sob seu controle.</p>
+
+          <h3>4. Servidor local e hospedagem</h3>
+          <p>Se você abrir o projeto pelo atalho <code>Iniciar-Cupula-Meta.bat</code>, um servidor local simples roda na sua própria máquina (<code>http://localhost:4273</code>, ou na próxima porta livre) e serve apenas os arquivos do site. Se o site estiver publicado em uma hospedagem estática, o provedor dessa hospedagem pode registrar dados técnicos de acesso (como endereço IP, tipo de navegador e horário) por conta própria, conforme as políticas dele; o Cúpula Meta não recebe, não cruza e não usa esses registros.</p>
+
+          <h3>5. Segurança e retenção</h3>
+          <p>Como não há transmissão nem armazenamento em servidor, não há prazo de retenção de arquivos ou dados pessoais. Ainda assim, o processamento ocorre no seu dispositivo: use um computador e um navegador confiáveis, mantenha backups dos originais e lembre-se de que a limpeza de metadados não elimina marcas-d'água, esteganografia ou dados embutidos nos pixels e no áudio.</p>
+
+          <h3>6. Crianças e adolescentes</h3>
+          <p>O Cúpula Meta não coleta dados de ninguém, inclusive de crianças e adolescentes. Menores devem usar a ferramenta com orientação de pais ou responsáveis, especialmente ao lidar com imagens de terceiros.</p>
+
+          <h3>7. Direitos do titular (LGPD)</h3>
+          <p>A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante direitos como confirmação de tratamento, acesso, correção, eliminação e portabilidade. Como o Cúpula Meta não realiza tratamento de dados pessoais sob seu controle, não há dados a confirmar, acessar, corrigir ou eliminar. Se você tiver dúvidas, fale com <strong>Dev Vyctor</strong> pelos canais oficiais do projeto.</p>
+
+          <h3>8. Alterações nesta Política</h3>
+          <p>Se o Cúpula Meta mudar de forma que afete a privacidade, esta Política será atualizada e a nova data de vigência aparecerá no topo. A versão vigente é sempre a publicada com o projeto.</p>
+
+          <p>Veja também os <button type="button" class="link-doc" data-modal-abrir="termos">Termos de Uso</button>, os <button type="button" class="link-doc" data-modal-abrir="creditos">Créditos e licenças</button> e a <button type="button" class="link-doc" data-modal-abrir="ajuda">Ajuda e formatos</button>.</p>
+
+          <p class="documento__fim">© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.</p>
+        </article>
+
+        <article class="documento" data-documento="creditos" hidden>
+          <h2 class="documento__titulo" id="doc-creditos-titulo">Créditos e licenças</h2>
+          <p class="documento__vigencia">Vigência: 28 de dezembro de 2026 · Cúpula Meta · Autoria e titularidade: Dev Vyctor</p>
+          <p class="documento__abertura">O Cúpula Meta é uma obra de <strong>Dev Vyctor</strong> e usa componentes livres de terceiros. Os créditos e licenças abaixo são mantidos em seus arquivos originais dentro do projeto.</p>
+
+          <h3>Autoria e titularidade</h3>
+          <ul>
+            <li><strong>Cúpula Meta</strong> — idealização, design, textos, código de limpeza de imagens e vídeos, interface e documentação: <strong>Dev Vyctor</strong>.</li>
+            <li>Licença do projeto: <strong>Licença Cúpula Meta 1.0 — Uso Permitido, Cópia Proibida</strong>. A íntegra está no arquivo <code>LICENSE</code> e as condições de uso nos <button type="button" class="link-doc" data-modal-abrir="termos">Termos de Uso</button>.</li>
+          </ul>
+
+          <h3>Motor local de vídeo — FFmpeg.wasm</h3>
+          <ul>
+            <li><strong>@ffmpeg/ffmpeg 0.13.0</strong> — carregador e worker em JavaScript do FFmpeg para navegador, licença MIT; © 2019 Jerome Wu e contribuidores do ffmpeg.wasm. Licença em <code>vendor/ffmpeg/LICENSE-ffmpeg.txt</code>.</li>
+            <li><strong>@ffmpeg/core 0.13.0</strong> — núcleo do FFmpeg compilado para WebAssembly (single-thread), distribuído sob <strong>GNU General Public License v2 ou posterior</strong> (GPL-2.0-or-later); © equipe FFmpeg e contribuidores. A cópia da GPL v2 está em <code>vendor/ffmpeg/GPL-2.0.txt</code>, e o aviso do pacote npm em <code>vendor/ffmpeg/LICENSE-ffmpeg-core.txt</code>.</li>
+            <li>O Cúpula Meta usa o FFmpeg como ferramenta separada, executada localmente pelo seu navegador para remuxar vídeos sem recodificar. O Cúpula Meta não é derivado do FFmpeg nem é endossado pela equipe FFmpeg.</li>
+          </ul>
+
+          <h3>Rotação de JPEG sem perda — jpegtran-js / IJG</h3>
+          <ul>
+            <li><strong>@chimok/jpegtran-js 0.9.1</strong> — transformações sem perda de JPEG no domínio DCT; wrapper e código TypeScript sob licença MIT; © SpotlightOn e contribuidores. Licença em <code>vendor/jpegtran/LICENSE</code>.</li>
+            <li><strong>libjpeg (IJG)</strong> — o módulo <code>jpegtran.wasm</code> é uma compilação da biblioteca libjpeg 10 do Independent JPEG Group, sob a licença IJG; © Independent JPEG Group.</li>
+          </ul>
+
+          <h3>Tipografia</h3>
+          <ul>
+            <li><strong>Fraunces</strong> — © 2018 The Fraunces Project Authors (<a href="https://github.com/undercasetype/Fraunces" rel="noopener noreferrer" target="_blank">github.com/undercasetype/Fraunces</a>), licença SIL Open Font License 1.1. Texto em <code>assets/fonts/OFL-Fraunces.txt</code>.</li>
+            <li><strong>Manrope</strong> — © 2018 The Manrope Project Authors (<a href="https://github.com/googlefonts/manrope" rel="noopener noreferrer" target="_blank">github.com/googlefonts/manrope</a>), licença SIL Open Font License 1.1. Texto em <code>assets/fonts/OFL-Manrope.txt</code>.</li>
+            <li><strong>DM Mono</strong> — © 2020 The DM Mono Project Authors (<a href="https://github.com/googlefonts/dm-mono" rel="noopener noreferrer" target="_blank">github.com/googlefonts/dm-mono</a>), licença SIL Open Font License 1.1. Texto em <code>assets/fonts/OFL-DMMono.txt</code>.</li>
+          </ul>
+
+          <h3>Tecnologias do navegador</h3>
+          <p>HTML, CSS e JavaScript sem framework; WebAssembly; APIs nativas de File, Blob, Canvas, OffscreenCanvas e createImageBitmap. O cálculo de CRC-32 usado no pós-processamento de WebM/MKV é implementado no próprio projeto.</p>
+
+          <h3>Observação sobre terceiros</h3>
+          <p>Os créditos acima não são apagados, renomeados ou escondidos. Cada componente de terceiros continua sob sua própria licença, e os textos originais acompanham os arquivos nas pastas <code>vendor/</code> e <code>assets/fonts/</code>. Se você redistribuir o projeto com esses componentes, mantenha os avisos e licenças correspondentes.</p>
+
+          <p>Veja também os <button type="button" class="link-doc" data-modal-abrir="termos">Termos de Uso</button> e a <button type="button" class="link-doc" data-modal-abrir="privacidade">Política de Privacidade</button>.</p>
+
+          <p class="documento__fim">© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.</p>
+        </article>
+
+        <article class="documento" data-documento="ajuda" hidden>
+          <h2 class="documento__titulo" id="doc-ajuda-titulo">Ajuda e formatos</h2>
+          <p class="documento__vigencia">Guia rápido do Cúpula Meta · Autoria e titularidade: Dev Vyctor</p>
+          <p class="documento__abertura">Um mapa direto do que a cúpula faz, do que ela não faz e de como resolver os tropeços mais comuns.</p>
+
+          <h3>Como usar</h3>
+          <ol>
+            <li><strong>Adicione arquivos:</strong> arraste fotos ou vídeos para a área do cofre, clique em <em>Escolher arquivos</em> ou cole com <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+            <li><strong>Confira a inspeção:</strong> cada item mostra o formato real, o tamanho e os metadados encontrados. Formatos não suportados aparecem como ignorados, com o motivo.</li>
+            <li><strong>Confira as opções:</strong> <em>Corrigir orientação EXIF</em> (marcada por padrão; JPEG sem perda e WebP girado regravado em WebP) e <em>Nome de arquivo de celular</em> (desmarcada por padrão; renomeia a saída para IMG_AAAAMMDD_HHMMSS.ext ou VID_AAAAMMDD_HHMMSS.ext — só o nome, sem EXIF fabricado).</li>
+            <li><strong>Clique em Limpar tudo:</strong> os arquivos são processados um por um e saem no mesmo formato enviado. Por padrão recebem os nomes Cúpula Meta 1, Cúpula Meta 2… em ordem. O botão <em>Download</em> de cada item libera o arquivo selado, sem pacote compactado.</li>
+          </ol>
+
+          <h3>Formatos e limites</h3>
+          <table class="tabela">
+            <thead><tr><th>Tipo</th><th>Formatos aceitos</th><th>Limite por arquivo</th></tr></thead>
+            <tbody>
+              <tr><td>Imagens</td><td>JPG/JPEG, PNG/APNG, WebP, GIF</td><td>100 MB</td></tr>
+              <tr><td>Vídeos</td><td>MP4, M4V, MOV, WebM, MKV</td><td>500 MB</td></tr>
+              <tr><td>Recusados</td><td>HEIC/HEIF, AVIF, SVG, TIFF, BMP, 3GP, AVI, WMV, FLV, MPEG e desconhecidos</td><td>—</td></tr>
+            </tbody>
+          </table>
+
+          <h3>O que é removido em cada formato</h3>
+          <ul>
+            <li><strong>JPEG:</strong> EXIF (aparelho, data, GPS), XMP, perfil ICC, IPTC/Photoshop, JUMBF/C2PA (APP11), comentários, miniaturas e dados após o fim da imagem. A orientação EXIF é aplicada nos pixels com jpegtran (sem recodificar); se a foto não é múltipla do bloco MCU, há um ajuste mínimo de borda e o app avisa.</li>
+            <li><strong>PNG/APNG:</strong> EXIF, tEXt/zTXt/iTXt (incluindo XMP e C2PA), caBX (JUMBF/C2PA), iCCP, sRGB/gAMA/cHRM/cICP, pHYs, tIME, bKGD, sBIT, hIST, sPLT e chunks desconhecidos. Permanecem apenas os blocos funcionais (IHDR, PLTE, IDAT, IEND, tRNS e os blocos de animação acTL/fcTL/fdAT).</li>
+            <li><strong>WebP:</strong> EXIF, XMP, ICCP, JUMBF/C2PA e chunks desconhecidos, inclusive dentro de quadros animados. Com orientação EXIF diferente de 1, o WebP é girado e regravado em WebP (qualidade 95%) para preservar o formato e a posição.</li>
+            <li><strong>GIF:</strong> comentários e extensões de aplicação que não sejam de loop (XMP, ICC, JUMBF/C2PA e outras). Quadros, tempos e loop são preservados.</li>
+            <li><strong>MP4/M4V/MOV:</strong> tags globais e de faixa (título, artista, localização/GPS, datas, software, comentários), capítulos, XMP, JUMBF/C2PA e outras caixas uuid, udta/meta/chpl, SEI de codificador (x264/x265), nome do compressor, identificador de fornecedor (vendor) e marcador técnico AAC. Ficam o primeiro vídeo e o primeiro áudio; faixas extras e legendas saem. A rotação (display matrix) é preservada.</li>
+            <li><strong>WebM/MKV:</strong> Info (título, datas, aplicativos de mixagem/escrita, IDs), Tags, Capítulos, Anexos e marcador AAC nos quadros de áudio AAC. Os elementos são limpos no mesmo lugar, sem deslocar os dados das mídias.</li>
+          </ul>
+
+          <h3>O que não é removido</h3>
+          <ul>
+            <li>Marcas-d'água visíveis ou invisíveis, esteganografia e qualquer dado codificado no pixel ou no áudio.</li>
+            <li>Metadados de formatos não suportados (a ferramenta recusa o arquivo em vez de entregar algo incompleto).</li>
+            <li>Em imagens, a remoção do perfil ICC pode mudar a cor em programas que usam perfis de cor fora do sRGB.</li>
+            <li>Em vídeos, a faixa de áudio/vídeo em si não é reeditada: apenas o contêiner e os marcadores técnicos são limpos.</li>
+          </ul>
+
+          <h3>Problemas comuns</h3>
+          <ul>
+            <li><strong>“Abra por um servidor local”:</strong> você abriu o <code>index.html</code> direto do disco. Feche a aba e execute <code>Iniciar-Cupula-Meta.bat</code> (precisa de Python ou Node instalado).</li>
+            <li><strong>O primeiro vídeo demora:</strong> o motor local de vídeo (~35 MB, WebAssembly) é carregado uma vez por sessão, do próprio site. Aguarde a mensagem “Carregando o motor local de vídeo”.</li>
+            <li><strong>Vídeo recusado:</strong> pode usar codec/contêiner fora do suportado, estar corrompido ou passar de 500 MB. Gere uma cópia em MP4 (H.264/AAC) ou WebM e tente de novo.</li>
+            <li><strong>Foto girada:</strong> verifique se a opção <em>Corrigir orientação EXIF</em> está marcada. Ela é aplicada na limpeza; arquivos já processados precisam ser adicionados de novo.</li>
+            <li><strong>Memória do navegador:</strong> vídeos muito grandes (perto de 500 MB) ocupam bastante memória; processe poucos por vez e feche outras abas pesadas.</li>
+          </ul>
+
+          <h3>Navegadores</h3>
+          <p>Chrome, Edge, Firefox e Safari atuais, com JavaScript, módulos ES e WebAssembly habilitados. O modo de vídeo em WebAssembly requer memória suficiente no dispositivo.</p>
+
+          <p>Veja também os <button type="button" class="link-doc" data-modal-abrir="termos">Termos de Uso</button>, a <button type="button" class="link-doc" data-modal-abrir="privacidade">Política de Privacidade</button> e os <button type="button" class="link-doc" data-modal-abrir="creditos">Créditos e licenças</button>.</p>
+
+          <p class="documento__fim">© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.</p>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Emblema reutilizável (SVG symbol) -->
+  <svg class="simbolos" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="emblema-cupula" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="29.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+      <path d="M11 44a21 21 0 0 1 42 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 44a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8"/>
+      <path d="M23 44a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+      <path d="M5 44h54M10 49.5h44M17 55h30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      <path d="M32 23v-6M14 34l4.5 2.5M50 34l-4.5 2.5M21 27l3 3M43 27l-3 3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+      <path d="M32 7l4 5-4 5-4-5z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <noscript>
+    <div class="sem-script">O Cúpula Meta precisa de JavaScript para limpar os arquivos localmente. Ative o JavaScript no navegador e recarregue a página.</div>
+  </noscript>
+  <!-- Fim — Cúpula Meta · Dev Vyctor -->
+</body>
+</html>

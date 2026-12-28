@@ -1,0 +1,110 @@
+LICENÇA CÚPULA META 1.0 — USO PERMITIDO, CÓPIA PROIBIDA
+=========================================================
+
+Titular e autor: Dev Vyctor
+Obra: Cúpula Meta — removedor local de metadados para imagens e vídeos
+(Inclui nome, identidade visual, textos, design, interface, código-fonte próprio e documentação.)
+Vigência: 28 de dezembro de 2026
+
+LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda com os termos abaixo.
+
+
+1. O QUE É PERMITIDO
+--------------------
+
+1.1. Usar o Cúpula Meta, no todo ou em parte, para processar arquivos próprios ou
+     arquivos para os quais você tenha autorização.
+
+1.2. Manter uma cópia da obra para uso pessoal, desde que esta licença e os avisos
+     de autoria e de terceiros permaneçam intactos.
+
+1.3. Publicar ou hospedar a obra sem modificações somente com autorização prévia,
+     expressa e por escrito do autor, mantendo atribuição visível a Dev Vyctor.
+
+
+2. O QUE É PROIBIDO
+-------------------
+
+2.1. Copiar, reproduzir, redistribuir, publicar, sublicenciar, vender, alugar,
+     hospedar comercialmente ou de qualquer outra forma explorar a obra ou partes
+     substanciais dela sem autorização prévia, expressa e por escrito do autor.
+
+2.2. Modificar, adaptar, traduzir, descompilar, desmontar, fazer engenharia reversa
+     ou criar obras derivadas da obra ou de sua identidade visual.
+
+2.3. Remover, ocultar, alterar ou substituir o nome "Cúpula Meta", a autoria
+     "Dev Vyctor", os créditos de terceiros ou os avisos de licença.
+
+2.4. Apresentar a obra, no todo ou em parte, como criação própria ou de terceiros,
+     inclusive por meio de sistemas automatizados, ferramentas de IA ou plágio.
+
+2.5. Usar a obra para praticar ilícitos, fraudar terceiros, ocultar provas ou
+     violar direitos autorais, de imagem ou de privacidade.
+
+2.6. Utilizar a obra, ou partes dela, como material de treinamento de sistemas de
+     inteligência artificial sem autorização prévia, expressa e por escrito do autor.
+
+
+3. COMPONENTES DE TERCEIROS
+---------------------------
+
+3.1. O Cúpula Meta utiliza componentes livres de terceiros, que NÃO são abrangidos
+     por esta licença e permanecem sob suas próprias licenças:
+
+     - @ffmpeg/ffmpeg 0.13.0 — licença MIT (© 2019 Jerome Wu e contribuidores).
+       Texto em vendor/ffmpeg/LICENSE-ffmpeg.txt.
+
+     - @ffmpeg/core 0.13.0 (FFmpeg compilado para WebAssembly) — GNU General Public
+       License v2 ou posterior (GPL-2.0-or-later), © equipe FFmpeg e contribuidores.
+       Textos em vendor/ffmpeg/GPL-2.0.txt e vendor/ffmpeg/LICENSE-ffmpeg-core.txt.
+
+     - @chimok/jpegtran-js 0.9.1 — licença MIT (© SpotlightOn e contribuidores);
+       o módulo jpegtran.wasm compila a biblioteca libjpeg do Independent JPEG Group,
+       sob a licença IJG (© Independent JPEG Group).
+       Texto em vendor/jpegtran/LICENSE.
+
+     - Fontes Fraunces, Manrope e DM Mono — SIL Open Font License 1.1.
+       Textos em assets/fonts/OFL-Fraunces.txt, OFL-Manrope.txt e OFL-DMMono.txt.
+
+3.2. Os créditos de terceiros são mantidos na seção "Créditos e licenças" do site
+     e nos arquivos de licença originais. Esta licença não restringe os direitos
+     que você já tenha sobre esses componentes nos termos das licenças deles.
+
+
+4. USO POR CONTA E RISCO
+------------------------
+
+4.1. A obra é fornecida "no estado em que se encontra" e "conforme disponível",
+     sem garantias de qualquer natureza, expressas ou implícitas.
+
+4.2. Você usa o Cúpula Meta por sua conta e risco. Na máxima extensão permitida
+     pela lei, o autor e titular não respondem por perdas, danos diretos ou
+     indiretos, perda de arquivos, corrupção de mídia, alteração de cores, lucros
+     cessantes ou quaisquer consequências decorrentes do uso ou da impossibilidade
+     de uso da obra. Mantenha sempre cópia dos originais.
+
+4.3. Os Termos de Uso e a Política de Privacidade publicados na página do projeto
+     complementam esta licença.
+
+
+5. TÉRMINO
+----------
+
+5.1. Esta licença termina automaticamente, sem aviso, se você violar qualquer
+     cláusula. Ao término, você deve apagar todas as cópias da obra em seu poder
+     e cessar qualquer uso ou divulgação.
+
+
+6. LEI APLICÁVEL
+----------------
+
+6.1. Esta licença é regida pelas leis da República Federativa do Brasil,
+     especialmente a Lei nº 9.610/1998 (Direitos Autorais) e a Lei nº 9.609/1998
+     (Programas de Computador). Fica eleito o foro do domicílio do autor para
+     dirimir controvérsias.
+
+6.2. Pedidos de autorização, licenciamento ou esclarecimentos devem ser dirigidos
+     a Dev Vyctor pelos canais oficiais do projeto.
+
+
+© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.

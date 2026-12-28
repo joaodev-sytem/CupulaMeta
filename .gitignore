@@ -1,0 +1,27 @@
+# Cúpula Meta — arquivos que não vão para o repositório público.
+# © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor.
+
+# Pasta local de trabalho: testes, relatórios, downloads e rascunhos.
+_local/
+
+# Dependências e caches de ferramentas.
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# Logs e temporários.
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores e ambientes locais.
+.vscode/
+.idea/
+.env
+.env.*

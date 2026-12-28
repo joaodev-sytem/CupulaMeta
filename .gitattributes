@@ -1,0 +1,11 @@
+# Cúpula Meta — regras de fim de linha e binários.
+# © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor.
+
+* text=auto
+
+# O cmd.exe espera CRLF em arquivos .bat: guarda e entrega exatamente como está.
+*.bat -text
+
+# Binários (motor de vídeo, jpegtran e fontes).
+*.wasm binary
+*.woff2 binary
