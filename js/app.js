@@ -769,7 +769,7 @@ function modalBack() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Contato flutuante (WhatsApp e e-mail)                               */
+/* Contato flutuante (WhatsApp, e-mail e YouTube)                      */
 /* ------------------------------------------------------------------ */
 
 function setContato(open) {
@@ -901,7 +901,7 @@ function bindEvents() {
     modalStack = [];
   });
 
-  // Contato flutuante: abre/fecha as opções de WhatsApp e e-mail.
+  // Contato flutuante: abre/fecha as opções de WhatsApp, e-mail e YouTube.
   if (contato && contatoBotao) {
     contatoBotao.addEventListener('click', () => {
       setContato(contatoBotao.getAttribute('aria-expanded') !== 'true');
