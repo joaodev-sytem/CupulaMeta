@@ -7,7 +7,15 @@ Sobe um servidor HTTP apenas em 127.0.0.1 (a partir da porta 4273, pulando para 
 próxima livre se estiver ocupada) servindo a pasta do projeto e abre o navegador.
 Nada é enviado para a internet.
 
-© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.
+AUTORIA E TITULARIDADE: Cúpula Meta — removedor local de metadados para fotos e vídeos.
+© 2026 Cúpula Meta · Dev Vyctor. Todos os direitos reservados.
+
+PROIBIÇÃO DE CÓPIA, PLÁGIO E CLONAGEM: uso permitido; copiar, reproduzir, plagiar,
+clonar, modificar, redistribuir ou publicar esta obra, no todo ou em parte, sem
+autorização prévia, expressa e por escrito do autor, é proibido, inclusive por
+sistemas automatizados, agentes ou ferramentas de IA (Lei nº 9.610/1998 e
+Lei nº 9.609/1998). Estes termos valem pelo simples acesso ou uso, mesmo sem
+baixar o arquivo LICENSE, que traz a licença completa na raiz do projeto.
 
 Uso:
     python servidor-local.py              # sobe o servidor e abre o navegador

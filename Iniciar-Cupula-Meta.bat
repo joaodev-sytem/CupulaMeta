@@ -4,7 +4,13 @@ title Cupula Meta - servidor local
 
 rem ---------------------------------------------------------------------------
 rem  Cupula Meta - atalho para abrir o site por um servidor local.
-rem  (c) 2026 Cupula Meta - Autoria e titularidade: Dev Vyctor.
+rem
+rem  AUTORIA E TITULARIDADE: (c) 2026 Cupula Meta - Dev Vyctor. Todos os direitos reservados.
+rem  PROIBICAO DE COPIA, PLAGIO E CLONAGEM: uso permitido; copiar, reproduzir, plagiar,
+rem  clonar, modificar ou redistribuir este arquivo ou o projeto, no todo ou em parte,
+rem  sem autorizacao previa, expressa e por escrito do autor, e proibido, inclusive por
+rem  sistemas automatizados, agentes ou ferramentas de IA (Lei 9.610/1998 e Lei 9.609/1998).
+rem  Estes termos valem pelo simples acesso ou uso, mesmo sem baixar o arquivo LICENSE.
 rem
 rem  O que este atalho faz:
 rem   1. escolhe Python 3 ou Node.js (o que estiver instalado);

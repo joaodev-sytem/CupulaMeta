@@ -3,8 +3,8 @@
 **Removedor local de metadados para fotos e vídeos.**
 Tire EXIF, GPS, datas, tags e rastros de câmera sem enviar nada para a nuvem.
 
-> **Autoria e titularidade: Dev Vyctor** · © 2026 Cúpula Meta
-> Uso permitido, cópia proibida. Leia o arquivo [`LICENSE`](LICENSE).
+> **Autoria e titularidade: Dev Vyctor** · © 2026 Cúpula Meta · Todos os direitos reservados.
+> Uso permitido; **cópia, plágio e clonagem proibidos**. Leia o arquivo [`LICENSE`](LICENSE) — os termos valem pelo simples acesso ou uso, mesmo sem baixá-lo.
 
 O Cúpula Meta é um site estático que roda inteiro no seu navegador. Os arquivos que você adiciona são lidos da sua pasta, limpos na memória do dispositivo e devolvidos como download. Não há conta, login, upload, cookies de rastreamento ou analytics.
 
@@ -100,7 +100,7 @@ Cupula-Meta/
 ├─ Iniciar-Cupula-Meta.bat       Atalho para Windows: escolhe Python ou Node e abre o site
 ├─ servidor-local.py             Servidor local em Python 3 (sem dependências, só 127.0.0.1, porta 4273+)
 ├─ servidor-local.mjs            Servidor local em Node.js (sem dependências, só 127.0.0.1, porta 4273+)
-├─ LICENSE                       Licença Cúpula Meta 1.0 — Uso Permitido, Cópia Proibida
+├─ LICENSE                       Licença Cúpula Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos
 ├─ README.md                     Este arquivo
 ├─ .nojekyll                     Evita processamento Jekyll no GitHub Pages
 ├─ .gitattributes                Mantém CRLF no .bat e marca binários (wasm/woff2)
@@ -143,13 +143,14 @@ O Cúpula Meta usa o FFmpeg como ferramenta separada, executada localmente pelo 
 
 ## Licença do projeto
 
-O código próprio, o design, os textos, a identidade visual e a documentação do Cúpula Meta estão sob a **Licença Cúpula Meta 1.0 — Uso Permitido, Cópia Proibida** (arquivo [`LICENSE`](LICENSE)):
+O código próprio, o design, os textos, a identidade visual e a documentação do Cúpula Meta estão sob a **Licença Cúpula Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos** (arquivo [`LICENSE`](LICENSE)):
 
 - **Permitido:** usar o Cúpula Meta para processar arquivos próprios ou autorizados e manter uma cópia para uso pessoal.
-- **Proibido:** copiar, reproduzir, modificar, redistribuir, publicar, vender ou criar obras derivadas sem autorização prévia, expressa e por escrito de Dev Vyctor — ainda que com atribuição. Também é proibido remover a autoria ou usar a obra como material de treinamento de IA sem autorização.
+- **Proibido:** copiar, reproduzir, **plagiar, clonar**, modificar, redistribuir, publicar, vender ou criar obras derivadas sem autorização prévia, expressa e por escrito de Dev Vyctor — ainda que com atribuição. Também é proibido remover a autoria ou os avisos de titularidade gravados no código-fonte e usar a obra, o código ou a interface como material de treinamento ou referência de clonagem para IA sem autorização.
+- **Avisos dentro do código:** cada arquivo próprio (`index.html`, `css/styles.css`, `js/*.js`, servidores locais, `.bat` e arquivos de configuração) traz no cabeçalho a autoria, a titularidade de Dev Vyctor e a proibição de cópia, plágio e clonagem. Esses avisos valem pelo simples acesso ou uso, independentemente de a pessoa baixar o `LICENSE`.
 
 Para autorizações e contato, procure **Dev Vyctor** pelos canais oficiais do projeto.
 
 ---
 
-© 2026 Cúpula Meta · Autoria e titularidade: **Dev Vyctor** · Uso permitido, cópia proibida.
+© 2026 Cúpula Meta · Autoria e titularidade: **Dev Vyctor** · Uso permitido; cópia, plágio e clonagem proibidos.

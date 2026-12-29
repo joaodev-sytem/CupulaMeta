@@ -1,5 +1,5 @@
-LICENÇA CÚPULA META 1.0 — USO PERMITIDO, CÓPIA PROIBIDA
-=========================================================
+LICENÇA CÚPULA META 1.0 — USO PERMITIDO; CÓPIA, PLÁGIO E CLONAGEM PROIBIDOS
+===========================================================================
 
 Titular e autor: Dev Vyctor
 Obra: Cúpula Meta — removedor local de metadados para imagens e vídeos
@@ -7,6 +7,15 @@ Obra: Cúpula Meta — removedor local de metadados para imagens e vídeos
 Vigência: 28 de dezembro de 2026
 
 LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda com os termos abaixo.
+
+AVISO DE AUTORIA E TITULARIDADE — VÁLIDO MESMO SEM BAIXAR ESTE ARQUIVO
+A autoria e a titularidade do Cúpula Meta são de Dev Vyctor. Os avisos de autoria,
+titularidade e proibição de cópia, plágio e clonagem estão gravados no cabeçalho dos
+próprios arquivos de código-fonte (HTML, CSS, JavaScript, Python, Node.js e .bat),
+nos metadados da página e nos textos do site. A ausência, remoção, ocultação ou não
+leitura deste arquivo LICENSE não afasta a aplicação desta licença nem das leis de
+direitos autorais e de programas de computador: os termos valem pelo simples acesso,
+execução ou uso da obra.
 
 
 1. O QUE É PERMITIDO
@@ -16,7 +25,7 @@ LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda
      arquivos para os quais você tenha autorização.
 
 1.2. Manter uma cópia da obra para uso pessoal, desde que esta licença e os avisos
-     de autoria e de terceiros permaneçam intactos.
+     de autoria, de titularidade e de terceiros permaneçam intactos.
 
 1.3. Publicar ou hospedar a obra sem modificações somente com autorização prévia,
      expressa e por escrito do autor, mantendo atribuição visível a Dev Vyctor.
@@ -25,23 +34,33 @@ LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda
 2. O QUE É PROIBIDO
 -------------------
 
-2.1. Copiar, reproduzir, redistribuir, publicar, sublicenciar, vender, alugar,
-     hospedar comercialmente ou de qualquer outra forma explorar a obra ou partes
-     substanciais dela sem autorização prévia, expressa e por escrito do autor.
+2.1. Copiar, reproduzir, plagiar, clonar, redistribuir, publicar, sublicenciar,
+     vender, alugar, hospedar comercialmente ou de qualquer outra forma explorar a
+     obra, o projeto, o código-fonte, a interface, os textos, a identidade visual
+     ou partes substanciais dela sem autorização prévia, expressa e por escrito do
+     autor.
 
-2.2. Modificar, adaptar, traduzir, descompilar, desmontar, fazer engenharia reversa
+2.2. Clonar ou replicar o site, o repositório, a interface, o código-fonte ou o
+     design, bem como reimplementar a obra, no todo ou em parte substancial, a
+     partir dela, de capturas de tela, do site publicado ou de qualquer outro
+     acesso, para apresentá-la como criação própria ou de terceiros.
+
+2.3. Modificar, adaptar, traduzir, descompilar, desmontar, fazer engenharia reversa
      ou criar obras derivadas da obra ou de sua identidade visual.
 
-2.3. Remover, ocultar, alterar ou substituir o nome "Cúpula Meta", a autoria
-     "Dev Vyctor", os créditos de terceiros ou os avisos de licença.
+2.4. Remover, ocultar, alterar ou substituir o nome "Cúpula Meta", a autoria
+     "Dev Vyctor", os avisos de autoria e titularidade gravados no código-fonte,
+     os créditos de terceiros ou os avisos de licença.
 
-2.4. Apresentar a obra, no todo ou em parte, como criação própria ou de terceiros,
-     inclusive por meio de sistemas automatizados, ferramentas de IA ou plágio.
+2.5. Praticar plágio ou apresentar a obra, no todo ou em parte, como criação própria
+     ou de terceiros, inclusive por meio de sistemas automatizados, agentes ou
+     ferramentas de IA, scraping ou qualquer outro meio.
 
-2.5. Usar a obra para praticar ilícitos, fraudar terceiros, ocultar provas ou
+2.6. Usar a obra para praticar ilícitos, fraudar terceiros, ocultar provas ou
      violar direitos autorais, de imagem ou de privacidade.
 
-2.6. Utilizar a obra, ou partes dela, como material de treinamento de sistemas de
+2.7. Utilizar a obra, o código-fonte, a interface, os textos ou partes deles como
+     material de treinamento, ajuste fino ou referência de clonagem para sistemas de
      inteligência artificial sem autorização prévia, expressa e por escrito do autor.
 
 
@@ -95,8 +114,8 @@ LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda
      e cessar qualquer uso ou divulgação.
 
 
-6. LEI APLICÁVEL
-----------------
+6. LEI APLICÁVEL E RESPONSABILIDADE
+-----------------------------------
 
 6.1. Esta licença é regida pelas leis da República Federativa do Brasil,
      especialmente a Lei nº 9.610/1998 (Direitos Autorais) e a Lei nº 9.609/1998
@@ -106,5 +125,9 @@ LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda
 6.2. Pedidos de autorização, licenciamento ou esclarecimentos devem ser dirigidos
      a Dev Vyctor pelos canais oficiais do projeto.
 
+6.3. A violação destes termos sujeita o infrator às responsabilidades civis e
+     criminais previstas na legislação aplicável, inclusive à indenização pelos
+     danos materiais e morais causados ao autor e titular.
 
-© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido, cópia proibida.
+
+© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido; cópia, plágio e clonagem proibidos.
