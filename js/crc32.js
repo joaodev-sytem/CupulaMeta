@@ -1,8 +1,8 @@
 /*
- * Cúpula Meta — js/crc32.js
+ * Plenária Meta — js/crc32.js
  * Cálculo de CRC-32 próprio (usado no pós-processamento de WebM/MKV).
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  */
 

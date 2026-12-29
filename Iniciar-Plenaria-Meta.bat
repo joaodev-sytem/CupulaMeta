@@ -1,11 +1,11 @@
 @echo off
 setlocal EnableExtensions
-title Cupula Meta - servidor local
+title Plenaria Meta - servidor local
 
 rem ---------------------------------------------------------------------------
-rem  Cupula Meta - atalho para abrir o site por um servidor local.
+rem  Plenaria Meta - atalho para abrir o site por um servidor local.
 rem
-rem  AUTORIA E TITULARIDADE: (c) 2026 Cupula Meta - Dev Vyctor. Todos os direitos reservados.
+rem  AUTORIA E TITULARIDADE: (c) 2026 Plenaria Meta - Dev Vyctor. Todos os direitos reservados.
 rem  Uso permitido; copia, plagio e clonagem proibidos sem autorizacao expressa. Termos validos pelo simples acesso ou uso (veja LICENSE).
 rem
 rem  O que este atalho faz:
@@ -16,7 +16,7 @@ rem   3. abre o site no navegador padrao.
 rem  Nunca abra o index.html direto pelo disco (file://): o navegador bloqueia
 rem  modulos, fontes e o motor de video. Este atalho evita esse modo.
 rem
-rem  Opcional: "Iniciar-Cupula-Meta.bat --no-browser" sobe o servidor sem abrir o navegador.
+rem  Opcional: "Iniciar-Plenaria-Meta.bat --no-browser" sobe o servidor sem abrir o navegador.
 rem
 rem  Este arquivo usa somente caracteres ASCII de proposito: o cmd.exe interpreta
 rem  errado arquivos .bat em UTF-8 com acentos (pula para o meio das linhas).
@@ -52,21 +52,21 @@ if not errorlevel 1 goto :rodar_node
 goto :sem_motor
 
 :rodar_py
-echo Iniciando o Cupula Meta com Python...
+echo Iniciando o Plenaria Meta com Python...
 py -3 "%~dp0servidor-local.py" %*
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" pause
 goto :fim
 
 :rodar_python
-echo Iniciando o Cupula Meta com Python...
+echo Iniciando o Plenaria Meta com Python...
 python "%~dp0servidor-local.py" %*
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" pause
 goto :fim
 
 :rodar_node
-echo Iniciando o Cupula Meta com Node.js...
+echo Iniciando o Plenaria Meta com Node.js...
 node "%~dp0servidor-local.mjs" %*
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" pause
@@ -75,7 +75,7 @@ goto :fim
 :sem_motor
 echo.
 echo  Nao foi possivel iniciar o servidor local.
-echo  O Cupula Meta precisa de Python 3 ou Node.js instalado nesta maquina.
+echo  O Plenaria Meta precisa de Python 3 ou Node.js instalado nesta maquina.
 echo.
 echo   - Python 3: https://www.python.org/downloads/  (marque "Add python.exe to PATH")
 echo   - Node.js:  https://nodejs.org/
@@ -88,14 +88,14 @@ goto :fim
 :sem_arquivos
 echo.
 echo  Nao encontrei o index.html ou o servidor-local.py ao lado deste atalho.
-echo  Mantenha a pasta completa do Cupula Meta junta e execute o atalho de novo.
+echo  Mantenha a pasta completa do Plenaria Meta junta e execute o atalho de novo.
 echo.
 pause
 goto :fim
 
 :sem_pasta
 echo.
-echo  Nao foi possivel acessar a pasta do Cupula Meta.
+echo  Nao foi possivel acessar a pasta do Plenaria Meta.
 echo.
 pause
 goto :fim

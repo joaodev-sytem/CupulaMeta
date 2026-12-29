@@ -1,9 +1,9 @@
 /*
- * Cúpula Meta — js/video.js
+ * Plenária Meta — js/video.js
  * Limpeza de metadados de vídeos (MP4, MOV, M4V, WebM, MKV) por remux sem recodificação.
  * O motor local de vídeo é o FFmpeg compilado para WebAssembly (vendor/ffmpeg, licenças próprias).
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  */
 
@@ -937,7 +937,7 @@ let ffmpegLoadPromise = null;
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
-    const existing = document.querySelector('script[data-cupula-ffmpeg]');
+    const existing = document.querySelector('script[data-plenaria-ffmpeg]');
     if (existing) {
       if (window.FFmpegWASM) return resolve();
       existing.addEventListener('load', () => resolve(), { once: true });
@@ -947,7 +947,7 @@ function loadScript(src) {
     const script = document.createElement('script');
     script.src = src;
     script.async = true;
-    script.dataset.cupulaFfmpeg = '1';
+    script.dataset.plenariaFfmpeg = '1';
     script.onload = () => resolve();
     script.onerror = () => reject(new Error('script'));
     document.head.appendChild(script);

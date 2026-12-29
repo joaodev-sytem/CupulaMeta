@@ -1,8 +1,8 @@
 /*
- * Cúpula Meta — js/sniff.js
+ * Plenária Meta — js/sniff.js
  * Reconhecimento de formato pela assinatura real do arquivo (não pelo nome).
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  */
 

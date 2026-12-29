@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * Cúpula Meta — servidor local (Node.js 18+), sem dependências.
+ * Plenária Meta — servidor local (Node.js 18+), sem dependências.
  *
  * Sobe um servidor HTTP apenas em 127.0.0.1 (a partir da porta 4273, pulando para a
  * próxima livre se estiver ocupada) servindo a pasta do projeto e abre o navegador.
  * Nada é enviado para a internet.
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  *
  * Uso:
@@ -173,7 +173,7 @@ function openBrowser(url) {
 async function main() {
   if (!fs.existsSync(path.join(ROOT, 'index.html'))) {
     console.error('Não encontrei o index.html ao lado deste servidor.');
-    console.error(`Coloque servidor-local.mjs na mesma pasta do Cúpula Meta (${ROOT}).`);
+    console.error(`Coloque servidor-local.mjs na mesma pasta do Plenária Meta (${ROOT}).`);
     process.exit(1);
   }
 
@@ -189,7 +189,7 @@ async function main() {
 
     const url = `http://localhost:${port}/`;
     console.log('');
-    console.log('  Cúpula Meta · servidor local');
+    console.log('  Plenária Meta · servidor local');
     console.log('  ' + '-'.repeat(40));
     console.log(`  Site:   ${url}`);
     console.log(`  Pasta:  ${ROOT}`);

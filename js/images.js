@@ -1,10 +1,10 @@
 /*
- * Cúpula Meta — js/images.js
+ * Plenária Meta — js/images.js
  * Limpeza de metadados de imagens (JPEG, PNG/APNG, WebP, GIF) sem recompressão.
  * A rotação sem perda de JPEG usa o módulo local vendor/jpegtran (IJG libjpeg 10).
  * Exceção: WebP com orientação EXIF é girado e regravado em WebP (qualidade 95%).
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  */
 

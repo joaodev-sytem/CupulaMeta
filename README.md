@@ -1,11 +1,11 @@
-# Cúpula Meta
+# Plenária Meta
 
 **Removedor local de metadados** para fotos e vídeos: limpa **EXIF, GPS, XMP, IPTC, C2PA/JUMBF, ICC e tags de vídeos e fotos** direto no navegador, sem upload e sem perder qualidade.
 
-> **Autoria e titularidade: Dev Vyctor** · © 2026 Cúpula Meta · Todos os direitos reservados.
+> **Autoria e titularidade: Dev Vyctor** · © 2026 Plenária Meta · Todos os direitos reservados.
 > Uso permitido; **cópia, plágio e clonagem proibidos**. Leia o arquivo [`LICENSE`](LICENSE) — os termos valem pelo simples acesso ou uso, mesmo sem baixá-lo.
 
-O Cúpula Meta é um site estático que roda inteiro no seu navegador. Os arquivos que você adiciona são lidos da sua pasta, limpos na memória do dispositivo e devolvidos como download. Não há conta, login, upload, cookies de rastreamento ou analytics.
+O Plenária Meta é um site estático que roda inteiro no seu navegador. Os arquivos que você adiciona são lidos da sua pasta, limpos na memória do dispositivo e devolvidos como download. Não há conta, login, upload, cookies de rastreamento ou analytics.
 
 ---
 
@@ -13,7 +13,7 @@ O Cúpula Meta é um site estático que roda inteiro no seu navegador. Os arquiv
 
 - **Imagens (JPG, PNG/APNG, WebP, GIF):** remove EXIF (aparelho, data, GPS), XMP, IPTC, JUMBF/C2PA, perfil ICC, comentários, miniaturas, textos, chunks desconhecidos e dados anexados após o fim do arquivo. Em JPEG com orientação EXIF, a rotação é aplicada nos pixels com jpegtran, **sem recodificar**. Em WebP com orientação EXIF diferente de 1, a imagem é girada e regravada em WebP (qualidade 95%) para manter o formato e a posição.
 - **Vídeos (MP4, M4V, MOV, WebM, MKV):** remove tags globais e de faixa (título, artista, localização, datas, software), capítulos, XMP, JUMBF/C2PA e outras caixas `uuid`, caixas `udta/meta`, SEI de codificador (x264/x265), nome do compressor, identificador de fornecedor (vendor) e marcador técnico AAC. O remux é feito com **cópia de fluxo**, sem recodificar vídeo nem áudio. Ficam o primeiro vídeo e o primeiro áudio; faixas extras, legendas e capítulos saem.
-- **Mesmo formato e nome à escolha:** cada arquivo sai no mesmo formato enviado (MP4 → MP4, M4V → M4V, MOV → MOV, WebM → WebM, MKV → MKV, JPEG → JPEG, PNG/APNG → PNG/APNG, WebP → WebP, GIF → GIF). Por padrão recebe o nome `Cúpula Meta 1.ext`, `Cúpula Meta 2.ext`… em ordem de processamento (contador da sessão, não reinicia ao limpar a fila). Com a opção *Nome de arquivo de celular* marcada, recebe `IMG_AAAAMMDD_HHMMSS.ext` (imagens) ou `VID_AAAAMMDD_HHMMSS.ext` (vídeos) — só o nome, sem inventar EXIF. O Cúpula Meta **não** fabrica EXIF, GPS, data ou aparelho falsos.
+- **Mesmo formato e nome à escolha:** cada arquivo sai no mesmo formato enviado (MP4 → MP4, M4V → M4V, MOV → MOV, WebM → WebM, MKV → MKV, JPEG → JPEG, PNG/APNG → PNG/APNG, WebP → WebP, GIF → GIF). Por padrão recebe o nome `Plenária Meta 1.ext`, `Plenária Meta 2.ext`… em ordem de processamento (contador da sessão, não reinicia ao limpar a fila). Com a opção *Nome de arquivo de celular* marcada, recebe `IMG_AAAAMMDD_HHMMSS.ext` (imagens) ou `VID_AAAAMMDD_HHMMSS.ext` (vídeos) — só o nome, sem inventar EXIF. O Plenária Meta **não** fabrica EXIF, GPS, data ou aparelho falsos.
 - **Downloads:** cada arquivo é baixado individualmente pelo botão *Download*, direto no formato original — sem pacote `.zip`.
 
 ## Formatos e limites
@@ -33,7 +33,7 @@ O formato é reconhecido pela **assinatura real do arquivo**, não pela extensã
 
 ## Prova de funcionamento (ExifTool antes e depois)
 
-Teste real com amostras de imagem e vídeo que contêm EXIF, GPS, XMP, IPTC, comentários, JUMBF/C2PA e tags de contêiner. Cada arquivo foi processado pelo **Cúpula Meta** e a saída foi conferida com **ExifTool 13.71**. Comando usado para mostrar os grupos e nomes dos metadados (`-q` omite avisos; saída vazia = nenhum metadado nos campos consultados):
+Teste real com amostras de imagem e vídeo que contêm EXIF, GPS, XMP, IPTC, comentários, JUMBF/C2PA e tags de contêiner. Cada arquivo foi processado pelo **Plenária Meta** e a saída foi conferida com **ExifTool 13.71**. Comando usado para mostrar os grupos e nomes dos metadados (`-q` omite avisos; saída vazia = nenhum metadado nos campos consultados):
 
 ```bash
 exiftool -a -G1 -s -q -Make -Model -Orientation -Software -ModifyDate \
@@ -49,7 +49,7 @@ exiftool -a -G1 -s -q -Make -Model -Orientation -Software -ModifyDate \
 **Antes:**
 ```text
 [IFD0]          Make                            : DevPhone
-[IFD0]          Model                           : Cupula X1
+[IFD0]          Model                           : Plenaria X1
 [IFD0]          Orientation                     : Rotate 90 CW
 [IFD0]          Software                        : DevTest 1.0
 [IFD0]          ModifyDate                      : 2025:01:02 03:04:05
@@ -74,7 +74,7 @@ Tamanho: 13.185 → 14.200 bytes. Dimensões: 320×240 → 240×320 (rotação d
 **Antes:**
 ```text
 [IFD0]          Make                            : DevPhone
-[IFD0]          Model                           : Cupula X1
+[IFD0]          Model                           : Plenaria X1
 [IFD0]          Orientation                     : Horizontal (normal)
 [PNG]           Software                        : DevTool 1.0
 [IFD0]          Software                        : DevTest 1.0
@@ -106,7 +106,7 @@ Tamanho: 5.669 → 5.070 bytes. Dimensões preservadas: 200×150.
 **Antes:**
 ```text
 [IFD0]          Make                            : DevPhone
-[IFD0]          Model                           : Cupula X1
+[IFD0]          Model                           : Plenaria X1
 [IFD0]          Orientation                     : Horizontal (normal)
 [IFD0]          Software                        : DevTest 1.0
 [IFD0]          ModifyDate                      : 2025:01:02 03:04:05
@@ -125,7 +125,7 @@ Tamanho: 1.400 → 1.195 bytes. Dimensões e animação preservadas: 64×48, 2 q
 **Antes:**
 ```text
 [IFD0]          Make                            : DevPhone
-[IFD0]          Model                           : Cupula X1
+[IFD0]          Model                           : Plenaria X1
 [IFD0]          Orientation                     : Horizontal (normal)
 [IFD0]          Software                        : DevTest 1.0
 [IFD0]          ModifyDate                      : 2025:01:02 03:04:05
@@ -284,7 +284,7 @@ Tamanho: 221.835 → 221.050 bytes. Dimensões e duração preservadas: 320×240
 
 ## Termos de busca
 
-O Cúpula Meta foi feito para quem procura:
+O Plenária Meta foi feito para quem procura:
 
 - **remover metadados de foto**
 - **remover metadados de vídeo** e **remover metadados de vídeos**
@@ -305,9 +305,9 @@ O Cúpula Meta foi feito para quem procura:
 
 ### 1. Abrir o site
 
-O Cúpula Meta precisa ser servido por HTTP — **não abra o `index.html` direto pelo disco** (`file://`), porque o navegador bloqueia módulos, fontes e o motor de vídeo nesse modo. Se você abrir por engano, o site mostra um aviso explicando o que fazer.
+O Plenária Meta precisa ser servido por HTTP — **não abra o `index.html` direto pelo disco** (`file://`), porque o navegador bloqueia módulos, fontes e o motor de vídeo nesse modo. Se você abrir por engano, o site mostra um aviso explicando o que fazer.
 
-**No Windows (recomendado):** dê dois cliques em **`Iniciar-Cupula-Meta.bat`**. O atalho:
+**No Windows (recomendado):** dê dois cliques em **`Iniciar-Plenaria-Meta.bat`**. O atalho:
 
 1. confere se há Python ou Node instalado na máquina;
 2. sobe um servidor local na porta `4273` (se estiver ocupada, tenta `4274`, `4275`… até achar uma livre), servindo apenas a pasta do projeto;
@@ -335,7 +335,7 @@ Depois abra `http://localhost:4273` no navegador (ou use `python servidor-local.
 2. **Confira a inspeção:** cada item mostra o formato real, o tamanho e os metadados encontrados. Formatos não suportados aparecem como *Ignorado*, com o motivo.
 3. **Confira as opções:**
    - *Corrigir orientação EXIF* (marcada por padrão) — aplica a rotação nos pixels antes de remover o EXIF (JPEG sem perda via jpegtran; WebP girado é regravado em WebP, qualidade 95%).
-   - *Nome de arquivo de celular* (desmarcada por padrão) — renomeia a saída para `IMG_AAAAMMDD_HHMMSS.ext` ou `VID_AAAAMMDD_HHMMSS.ext`; desmarcada, a saída usa `Cúpula Meta 1.ext`, `Cúpula Meta 2.ext`… em ordem.
+   - *Nome de arquivo de celular* (desmarcada por padrão) — renomeia a saída para `IMG_AAAAMMDD_HHMMSS.ext` ou `VID_AAAAMMDD_HHMMSS.ext`; desmarcada, a saída usa `Plenária Meta 1.ext`, `Plenária Meta 2.ext`… em ordem.
 4. **Clique em *Limpar tudo*:** os arquivos são processados um por um e saem no mesmo formato enviado. O botão *Download* de cada item libera o arquivo selado individualmente, sem pacote `.zip`.
 
 ### 3. Contato
@@ -353,9 +353,9 @@ Chrome, Edge, Firefox ou Safari atuais, com JavaScript, módulos ES e WebAssembl
 ## Estrutura do projeto
 
 ```text
-Cupula-Meta/
+Plenaria-Meta/
 ├─ index.html                    Página única do site (inclui Termos, Privacidade, Créditos e Ajuda)
-├─ css/styles.css                Estilos (design art-déco "cofre/cúpula", fontes locais)
+├─ css/styles.css                Estilos (design art-déco "cofre/plenária", fontes locais)
 ├─ js/
 │  ├─ app.js                     Interface: fila, opções, processamento, downloads e modais
 │  ├─ sniff.js                   Reconhecimento de formato pela assinatura do arquivo
@@ -366,10 +366,10 @@ Cupula-Meta/
 ├─ vendor/
 │  ├─ ffmpeg/                    FFmpeg.wasm 0.13.0 (motor local de vídeo) + licenças
 │  └─ jpegtran/                  @chimok/jpegtran-js 0.9.1 (rotação JPEG sem perda) + licença
-├─ Iniciar-Cupula-Meta.bat       Atalho para Windows: escolhe Python ou Node e abre o site
+├─ Iniciar-Plenaria-Meta.bat       Atalho para Windows: escolhe Python ou Node e abre o site
 ├─ servidor-local.py             Servidor local em Python 3 (sem dependências, só 127.0.0.1, porta 4273+)
 ├─ servidor-local.mjs            Servidor local em Node.js (sem dependências, só 127.0.0.1, porta 4273+)
-├─ LICENSE                       Licença Cúpula Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos
+├─ LICENSE                       Licença Plenária Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos
 ├─ README.md                     Este arquivo
 ├─ .nojekyll                     Evita processamento Jekyll no GitHub Pages
 ├─ .gitattributes                Mantém CRLF no .bat e marca binários (wasm/woff2)
@@ -385,19 +385,19 @@ Não é necessário instalar dependências nem rodar build: todos os arquivos ne
 - **Zero coleta:** sem cadastro, cookies próprios, analytics, pixels ou anúncios.
 - **Zero upload:** os arquivos nunca saem do seu dispositivo. O motor de vídeo, o jpegtran e as fontes são carregados do próprio site, não de CDNs externas.
 - **Sem armazenamento:** a fila e as opções vivem só na memória da aba e desaparecem ao recarregar ou fechar.
-- Se o site for publicado em uma hospedagem estática, o provedor pode registrar dados técnicos de acesso (IP, navegador, horário) por conta própria; o Cúpula Meta não recebe nem usa esses registros.
+- Se o site for publicado em uma hospedagem estática, o provedor pode registrar dados técnicos de acesso (IP, navegador, horário) por conta própria; o Plenária Meta não recebe nem usa esses registros.
 
 A íntegra está na Política de Privacidade, dentro do próprio site (rodapé → *Privacidade*).
 
 ## Termos de uso (resumo)
 
-O Cúpula Meta é fornecido **"no estado em que se encontra"**, e o uso é **por sua conta e risco**. O autor não responde por perdas, danos, corrupção de mídia ou alteração de cores. Você é responsável pelos arquivos que processa e pelo uso que faz deles, e não deve usá-lo para ilícitos, fraude ou violação de direitos de terceiros.
+O Plenária Meta é fornecido **"no estado em que se encontra"**, e o uso é **por sua conta e risco**. O autor não responde por perdas, danos, corrupção de mídia ou alteração de cores. Você é responsável pelos arquivos que processa e pelo uso que faz deles, e não deve usá-lo para ilícitos, fraude ou violação de direitos de terceiros.
 
 A íntegra está nos Termos de Uso, dentro do próprio site (rodapé → *Termos de Uso*).
 
 ## Créditos e licenças de terceiros
 
-O Cúpula Meta é uma obra de **Dev Vyctor**. Os componentes abaixo são de terceiros, permanecem sob suas próprias licenças e são creditados no site (rodapé → *Créditos e licenças*) e nos arquivos originais:
+O Plenária Meta é uma obra de **Dev Vyctor**. Os componentes abaixo são de terceiros, permanecem sob suas próprias licenças e são creditados no site (rodapé → *Créditos e licenças*) e nos arquivos originais:
 
 | Componente | Uso | Licença | Créditos |
 | --- | --- | --- | --- |
@@ -408,13 +408,13 @@ O Cúpula Meta é uma obra de **Dev Vyctor**. Os componentes abaixo são de terc
 | Manrope | Tipografia | SIL OFL 1.1 | © 2018 The Manrope Project Authors — `assets/fonts/OFL-Manrope.txt` |
 | DM Mono | Tipografia | SIL OFL 1.1 | © 2020 The DM Mono Project Authors — `assets/fonts/OFL-DMMono.txt` |
 
-O Cúpula Meta usa o FFmpeg como ferramenta separada, executada localmente pelo navegador; não é derivado do FFmpeg nem endossado pela equipe FFmpeg. Se você redistribuir o projeto com esses componentes, mantenha os avisos e licenças correspondentes.
+O Plenária Meta usa o FFmpeg como ferramenta separada, executada localmente pelo navegador; não é derivado do FFmpeg nem endossado pela equipe FFmpeg. Se você redistribuir o projeto com esses componentes, mantenha os avisos e licenças correspondentes.
 
 ## Licença do projeto
 
-O código próprio, o design, os textos, a identidade visual e a documentação do Cúpula Meta estão sob a **Licença Cúpula Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos** (arquivo [`LICENSE`](LICENSE)):
+O código próprio, o design, os textos, a identidade visual e a documentação do Plenária Meta estão sob a **Licença Plenária Meta 1.0 — Uso Permitido; Cópia, Plágio e Clonagem Proibidos** (arquivo [`LICENSE`](LICENSE)):
 
-- **Permitido:** usar o Cúpula Meta para processar arquivos próprios ou autorizados e manter uma cópia para uso pessoal.
+- **Permitido:** usar o Plenária Meta para processar arquivos próprios ou autorizados e manter uma cópia para uso pessoal.
 - **Proibido:** copiar, reproduzir, **plagiar, clonar**, modificar, redistribuir, publicar, vender ou criar obras derivadas sem autorização prévia, expressa e por escrito de Dev Vyctor — ainda que com atribuição. Também é proibido remover a autoria ou os avisos de titularidade gravados no código-fonte e usar a obra, o código ou a interface como material de treinamento ou referência de clonagem para IA sem autorização.
 - **Avisos dentro do código:** cada arquivo próprio (`index.html`, `css/styles.css`, `js/*.js`, servidores locais, `.bat` e arquivos de configuração) traz no cabeçalho a autoria, a titularidade de Dev Vyctor e a proibição de cópia, plágio e clonagem. Esses avisos valem pelo simples acesso ou uso, independentemente de a pessoa baixar o `LICENSE`.
 
@@ -422,4 +422,4 @@ Para autorizações e contato, procure **Dev Vyctor** pelos canais oficiais do p
 
 ---
 
-© 2026 Cúpula Meta · Autoria e titularidade: **Dev Vyctor** · Uso permitido; cópia, plágio e clonagem proibidos.
+© 2026 Plenária Meta · Autoria e titularidade: **Dev Vyctor** · Uso permitido; cópia, plágio e clonagem proibidos.

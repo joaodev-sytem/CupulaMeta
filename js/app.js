@@ -1,8 +1,8 @@
 /*
- * Cúpula Meta — js/app.js
+ * Plenária Meta — js/app.js
  * Interface do estúdio: fila local, opções, processamento sequencial, downloads e modais.
  *
- * © 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+ * © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
  * Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
  */
 
@@ -158,7 +158,7 @@ function outputExt(item, result) {
 /**
  * Nome de saída. Com a opção de celular, usa IMG_/VID_ + data/hora local de
  * conclusão e avança 1 segundo a cada colisão. Sem a opção, usa
- * "Cúpula Meta 1.ext", "Cúpula Meta 2.ext"… em ordem de processamento.
+ * "Plenária Meta 1.ext", "Plenária Meta 2.ext"… em ordem de processamento.
  */
 function makeOutputName(item, ext, phoneStyle) {
   if (phoneStyle) {
@@ -175,7 +175,7 @@ function makeOutputName(item, ext, phoneStyle) {
     }
   }
   outputSeq += 1;
-  return `Cúpula Meta ${outputSeq}.${ext}`;
+  return `Plenária Meta ${outputSeq}.${ext}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -720,7 +720,7 @@ function renderModal() {
   }
   const title = document.getElementById(`doc-${current}-titulo`);
   if (title) modal.setAttribute('aria-labelledby', title.id);
-  if (modalEtiqueta) modalEtiqueta.textContent = `Cúpula Meta · ${DOC_LABELS[current]}`;
+  if (modalEtiqueta) modalEtiqueta.textContent = `Plenária Meta · ${DOC_LABELS[current]}`;
   const multi = modalStack.length > 1;
   const label = multi ? 'Voltar um nível' : 'Fechar documento';
   if (modalVoltar) modalVoltar.setAttribute('aria-label', label);

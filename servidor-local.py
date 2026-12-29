@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Cúpula Meta — servidor local (Python 3.7+), sem dependências.
+Plenária Meta — servidor local (Python 3.7+), sem dependências.
 
 Sobe um servidor HTTP apenas em 127.0.0.1 (a partir da porta 4273, pulando para a
 próxima livre se estiver ocupada) servindo a pasta do projeto e abre o navegador.
 Nada é enviado para a internet.
 
-© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+© 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
 Uso permitido; cópia, plágio e clonagem proibidos sem autorização expressa. Termos válidos pelo simples acesso ou uso (veja LICENSE).
 
 Uso:
@@ -137,7 +137,7 @@ def abrir_navegador(url):
 def main():
     if not (ROOT / "index.html").is_file():
         print("Não encontrei o index.html ao lado deste servidor.")
-        print(f"Coloque servidor-local.py na mesma pasta do Cúpula Meta ({ROOT}).")
+        print(f"Coloque servidor-local.py na mesma pasta do Plenária Meta ({ROOT}).")
         return 1
 
     httpd, port = abrir_servidor()
@@ -148,7 +148,7 @@ def main():
 
     url = f"http://localhost:{port}/"
     print()
-    print("  Cúpula Meta · servidor local")
+    print("  Plenária Meta · servidor local")
     print("  " + "-" * 40)
     print(f"  Site:   {url}")
     print(f"  Pasta:  {ROOT}")

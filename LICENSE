@@ -1,15 +1,15 @@
-LICENÇA CÚPULA META 1.0 — USO PERMITIDO; CÓPIA, PLÁGIO E CLONAGEM PROIBIDOS
+LICENÇA PLENÁRIA META 1.0 — USO PERMITIDO; CÓPIA, PLÁGIO E CLONAGEM PROIBIDOS
 ===========================================================================
 
 Titular e autor: Dev Vyctor
-Obra: Cúpula Meta — removedor local de metadados para imagens e vídeos
+Obra: Plenária Meta — removedor local de metadados para imagens e vídeos
 (Inclui nome, identidade visual, textos, design, interface, código-fonte próprio e documentação.)
 Vigência: 28 de dezembro de 2026
 
 LEIA COM ATENÇÃO. Ao usar, baixar, clonar ou acessar esta obra, você concorda com os termos abaixo.
 
 AVISO DE AUTORIA E TITULARIDADE — VÁLIDO MESMO SEM BAIXAR ESTE ARQUIVO
-A autoria e a titularidade do Cúpula Meta são de Dev Vyctor. Os avisos de autoria,
+A autoria e a titularidade do Plenária Meta são de Dev Vyctor. Os avisos de autoria,
 titularidade e proibição de cópia, plágio e clonagem estão gravados no cabeçalho dos
 próprios arquivos de código-fonte (HTML, CSS, JavaScript, Python, Node.js e .bat),
 nos metadados da página e nos textos do site. A ausência, remoção, ocultação ou não
@@ -21,7 +21,7 @@ execução ou uso da obra.
 1. O QUE É PERMITIDO
 --------------------
 
-1.1. Usar o Cúpula Meta, no todo ou em parte, para processar arquivos próprios ou
+1.1. Usar o Plenária Meta, no todo ou em parte, para processar arquivos próprios ou
      arquivos para os quais você tenha autorização.
 
 1.2. Manter uma cópia da obra para uso pessoal, desde que esta licença e os avisos
@@ -48,7 +48,7 @@ execução ou uso da obra.
 2.3. Modificar, adaptar, traduzir, descompilar, desmontar, fazer engenharia reversa
      ou criar obras derivadas da obra ou de sua identidade visual.
 
-2.4. Remover, ocultar, alterar ou substituir o nome "Cúpula Meta", a autoria
+2.4. Remover, ocultar, alterar ou substituir o nome "Plenária Meta", a autoria
      "Dev Vyctor", os avisos de autoria e titularidade gravados no código-fonte,
      os créditos de terceiros ou os avisos de licença.
 
@@ -67,7 +67,7 @@ execução ou uso da obra.
 3. COMPONENTES DE TERCEIROS
 ---------------------------
 
-3.1. O Cúpula Meta utiliza componentes livres de terceiros, que NÃO são abrangidos
+3.1. O Plenária Meta utiliza componentes livres de terceiros, que NÃO são abrangidos
      por esta licença e permanecem sob suas próprias licenças:
 
      - @ffmpeg/ffmpeg 0.13.0 — licença MIT (© 2019 Jerome Wu e contribuidores).
@@ -96,7 +96,7 @@ execução ou uso da obra.
 4.1. A obra é fornecida "no estado em que se encontra" e "conforme disponível",
      sem garantias de qualquer natureza, expressas ou implícitas.
 
-4.2. Você usa o Cúpula Meta por sua conta e risco. Na máxima extensão permitida
+4.2. Você usa o Plenária Meta por sua conta e risco. Na máxima extensão permitida
      pela lei, o autor e titular não respondem por perdas, danos diretos ou
      indiretos, perda de arquivos, corrupção de mídia, alteração de cores, lucros
      cessantes ou quaisquer consequências decorrentes do uso ou da impossibilidade
@@ -130,4 +130,4 @@ execução ou uso da obra.
      danos materiais e morais causados ao autor e titular.
 
 
-© 2026 Cúpula Meta · Autoria e titularidade: Dev Vyctor · Uso permitido; cópia, plágio e clonagem proibidos.
+© 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Uso permitido; cópia, plágio e clonagem proibidos.
