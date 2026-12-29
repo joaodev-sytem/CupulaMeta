@@ -32,6 +32,276 @@ O formato é reconhecido pela **assinatura real do arquivo**, não pela extensã
 
 ---
 
+## Prova de funcionamento (ExifTool antes e depois)
+
+Teste real com amostras de imagem e vídeo que contêm EXIF, GPS, XMP, IPTC, comentários, JUMBF/C2PA e tags de contêiner. Cada arquivo foi processado pelo **Cúpula Meta** e a saída foi conferida com **ExifTool 13.71**. Comando usado para mostrar os grupos e nomes dos metadados (`-q` omite avisos; saída vazia = nenhum metadado nos campos consultados):
+
+```bash
+exiftool -a -G1 -s -q -Make -Model -Orientation -Software -ModifyDate \
+  -GPS:All -Creator -Author -Comment -JUMBF:All -JSON:All \
+  -Title -Artist -Encoder -LocationInformation -CompressorName \
+  -VendorID -SoftwareVersion -MuxingApp -WritingApp arquivo
+```
+
+> Em MP4/M4V/MOV, `ModifyDate 0000:00:00 00:00:00` é o campo estrutural zerado do contêiner, não uma data pessoal. As tags técnicas de dimensão, codec e duração continuam no arquivo; o que sai são os metadados pessoais e de ferramenta.
+
+### JPG (JPEG)
+
+**Antes:**
+```text
+[IFD0]          Make                            : DevPhone
+[IFD0]          Model                           : Cupula X1
+[IFD0]          Orientation                     : Rotate 90 CW
+[IFD0]          Software                        : DevTest 1.0
+[IFD0]          ModifyDate                      : 2025:01:02 03:04:05
+[GPS]           GPSLatitudeRef                  : South
+[GPS]           GPSLatitude                     : 23 deg 33' 1.80"
+[GPS]           GPSLongitudeRef                 : West
+[GPS]           GPSLongitude                    : 46 deg 37' 59.88"
+[XMP-dc]        Creator                         : Dev Teste
+[File]          Comment                         : Comentario confidencial do autor
+[File]          Comment                         : Lavc63.1.102
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 13.185 → 14.200 bytes. Dimensões: 320×240 → 240×320 (rotação da orientação EXIF aplicada nos pixels, sem recodificar).
+
+### PNG
+
+**Antes:**
+```text
+[IFD0]          Make                            : DevPhone
+[IFD0]          Model                           : Cupula X1
+[IFD0]          Orientation                     : Horizontal (normal)
+[PNG]           Software                        : DevTool 1.0
+[IFD0]          Software                        : DevTest 1.0
+[IFD0]          ModifyDate                      : 2025:01:02 03:04:05
+[PNG]           ModifyDate                      : 2026:01:02 03:04:05
+[GPS]           GPSLatitudeRef                  : South
+[GPS]           GPSLatitude                     : 23 deg 33' 1.80"
+[GPS]           GPSLongitudeRef                 : West
+[GPS]           GPSLongitude                    : 46 deg 37' 59.88"
+[PNG]           Author                          : Dev Teste
+[PNG]           Comment                         : Segredo em iTXt
+[JUMBF]         JUMDType                        : (c2pa)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa
+[JSON]          C2PA                            : Dev Teste
+[JSON]          Jumb                            : teste
+[JSON]          C2PA                            : Dev Teste
+[JSON]          Jumb                            : teste
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 5.669 → 5.070 bytes. Dimensões preservadas: 200×150.
+
+### APNG
+
+**Antes:**
+```text
+[IFD0]          Make                            : DevPhone
+[IFD0]          Model                           : Cupula X1
+[IFD0]          Orientation                     : Horizontal (normal)
+[IFD0]          Software                        : DevTest 1.0
+[IFD0]          ModifyDate                      : 2025:01:02 03:04:05
+[PNG]           Comment                         : Animacao com texto secreto
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 1.400 → 1.195 bytes. Dimensões e animação preservadas: 64×48, 2 quadros.
+
+### WebP
+
+**Antes:**
+```text
+[IFD0]          Make                            : DevPhone
+[IFD0]          Model                           : Cupula X1
+[IFD0]          Orientation                     : Horizontal (normal)
+[IFD0]          Software                        : DevTest 1.0
+[IFD0]          ModifyDate                      : 2025:01:02 03:04:05
+[GPS]           GPSLatitudeRef                  : South
+[GPS]           GPSLatitude                     : 23 deg 33' 1.80"
+[GPS]           GPSLongitudeRef                 : West
+[GPS]           GPSLongitude                    : 46 deg 37' 59.88"
+[XMP-dc]        Creator                         : Dev Teste
+[JUMBF]         JUMDType                        : (c2pa)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa
+[JSON]          C2PA                            : Dev Teste
+[JSON]          Jumb                            : teste
+[JSON]          C2PA                            : Dev Teste
+[JSON]          Jumb                            : teste
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 2.076 → 1.622 bytes. Dimensões preservadas: 96×64.
+
+### GIF
+
+**Antes:**
+```text
+[File]          Comment                         : Comentario secreto do GIF
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 7.732 → 7.584 bytes. Dimensões, quadros e duração preservados: 160×120, 2 quadros, 0,40 s. O GIF de teste também tinha blocos XMP e C2PA; o ExifTool lista o comentário, e a remoção dos demais blocos é conferida pela inspeção de bytes dos testes do projeto.
+
+### MP4
+
+**Antes:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+[ItemList]      Comment                         : GPS -23.55,-46.63
+[ItemList]      Title                           : Segredo de Viagem
+[ItemList]      Artist                          : Dev Teste
+[ItemList]      Encoder                         : Lavf63.1.102
+[UserData]      LocationInformation             : (none) Role=shooting Lat=12.34000 Lon=-56.78000 Alt=0.00 Body=earth Notes=
+[Track1]        CompressorName                  : Lavc63.1.102 libx264
+```
+
+**Depois:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+```
+
+Tamanho: 223.361 → 222.353 bytes. Dimensões e duração preservadas: 320×240, 2,00 s.
+
+### M4V
+
+**Antes:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+[ItemList]      Comment                         : GPS -23.55,-46.63
+[ItemList]      Title                           : Segredo de Viagem
+[ItemList]      Artist                          : Dev Teste
+[ItemList]      Encoder                         : Lavf63.1.102
+[UserData]      LocationInformation             : (none) Role=shooting Lat=12.34000 Lon=-56.78000 Alt=0.00 Body=earth Notes=
+[Track1]        CompressorName                  : Lavc63.1.102 libx264
+```
+
+**Depois:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+```
+
+Tamanho: 223.361 → 222.353 bytes. Dimensões e duração preservadas: 320×240, 2,00 s. Saída no mesmo formato: `.m4v`.
+
+### MOV
+
+**Antes:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+[UserData]      Comment                         : local
+[UserData]      Title                           : Segredo MOV
+[UserData]      Artist                          : Dev Teste
+[Track1]        CompressorName                  : Lavc63.1.102 libx264
+[Track1]        VendorID                        : FFmpeg
+[UserData]      SoftwareVersion                 : Lavf63.1.102
+```
+
+**Depois:**
+```text
+[QuickTime]     ModifyDate                      : 0000:00:00 00:00:00
+```
+
+Tamanho: 223.340 → 222.469 bytes. Dimensões e duração preservadas: 320×240, 2,00 s.
+
+### WebM
+
+**Antes:**
+```text
+[Matroska]      Comment                         : local webm
+[Info]          Title                           : Segredo WEBM
+[Matroska]      Artist                          : Dev Teste
+[Matroska]      Encoder                         : Lavf63.1.102
+[Track1]        Encoder                         : Lavc63.1.102 libvpx-vp9
+[Track2]        Encoder                         : Lavc63.1.102 libopus
+[Info]          MuxingApp                       : Lavf63.1.102
+[Info]          WritingApp                      : Lavf63.1.102
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 73.740 → 73.541 bytes. Dimensões e duração preservadas: 320×240, 2,01 s.
+
+### MKV
+
+**Antes:**
+```text
+[Matroska]      Comment                         : local mkv
+[Info]          Title                           : Segredo MKV
+[Matroska]      Artist                          : Dev Teste
+[Matroska]      Encoder                         : Lavf63.1.102
+[Track1]        Encoder                         : Lavc libx264
+[Track2]        Encoder                         : Lavc aac
+[Info]          MuxingApp                       : Lavf63.1.102
+[Info]          WritingApp                      : Lavf63.1.102
+```
+
+**Depois:**
+```text
+(vazio — nenhum metadado)
+```
+
+Tamanho: 221.835 → 221.050 bytes. Dimensões e duração preservadas: 320×240, 2,02 s.
+
+### Resumo dos testes
+
+| Formato | Antes | Depois | Dimensão/duração | ExifTool depois |
+| --- | --- | --- | --- | --- |
+| JPG | 13.185 bytes | 14.200 bytes | 320×240 → 240×320 (girado) | vazio |
+| PNG | 5.669 bytes | 5.070 bytes | 200×150 preservada | vazio |
+| APNG | 1.400 bytes | 1.195 bytes | 64×48, 2 quadros preservados | vazio |
+| WebP | 2.076 bytes | 1.622 bytes | 96×64 preservada | vazio |
+| GIF | 7.732 bytes | 7.584 bytes | 160×120, 2 quadros, 0,40 s preservados | vazio |
+| MP4 | 223.361 bytes | 222.353 bytes | 320×240, 2,00 s preservados | só `ModifyDate` zerado |
+| M4V | 223.361 bytes | 222.353 bytes | 320×240, 2,00 s preservados | só `ModifyDate` zerado |
+| MOV | 223.340 bytes | 222.469 bytes | 320×240, 2,00 s preservados | só `ModifyDate` zerado |
+| WebM | 73.740 bytes | 73.541 bytes | 320×240, 2,01 s preservados | vazio |
+| MKV | 221.835 bytes | 221.050 bytes | 320×240, 2,02 s preservados | vazio |
+
+---
+
+## Termos de busca
+
+O Cúpula Meta foi feito para quem procura:
+
+- **remover metadados de foto**
+- **remover metadados de vídeo** e **remover metadados de vídeos**
+- **apagar GPS de imagem**, **apagar GPS de foto** e **remover localização de foto**
+- **remover dados de localização de vídeo** e **apagar GPS de vídeo**
+- **remover EXIF de JPG**, **remover EXIF de imagem** e **tirar EXIF online sem upload**
+- **remover XMP, IPTC, ICC, JUMBF e C2PA** de imagens e vídeos
+- **limpar metadados de PNG, APNG, WebP e GIF**
+- **remover metadados de MP4, M4V, MOV, WebM e MKV**
+- **remover metadados de vídeo sem recodificar**
+- **limpar foto para vender celular** ou **apagar rastros de câmera antes de postar**
+- **removedor de metadados local, offline e sem enviar arquivo para a nuvem**
+- **como tirar data, aparelho e localização de fotos e vídeos**
+
+---
+
 ## Como usar
 
 ### 1. Abrir o site
