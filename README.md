@@ -1,7 +1,6 @@
 # Cúpula Meta
 
-**Removedor local de metadados para fotos e vídeos.**
-Tire EXIF, GPS, datas, tags e rastros de câmera sem enviar nada para a nuvem.
+**Removedor local de metadados** para fotos e vídeos: limpa **EXIF, GPS, XMP, IPTC, C2PA/JUMBF, ICC e tags de vídeos e fotos** direto no navegador, sem upload e sem perder qualidade.
 
 > **Autoria e titularidade: Dev Vyctor** · © 2026 Cúpula Meta · Todos os direitos reservados.
 > Uso permitido; **cópia, plágio e clonagem proibidos**. Leia o arquivo [`LICENSE`](LICENSE) — os termos valem pelo simples acesso ou uso, mesmo sem baixá-lo.

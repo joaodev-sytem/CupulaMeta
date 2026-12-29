@@ -83,12 +83,24 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Barras de rolagem ocultas: a rolagem continua por roda, teclado e toque. */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
@@ -1966,8 +1978,14 @@ html.modo-file .contato {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(22px, 4vw, 44px) clamp(18px, 4.5vw, 52px) clamp(28px, 4vw, 44px);
-  scrollbar-width: thin;
-  scrollbar-color: #b89a55 transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modal__rolagem::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .documento {
