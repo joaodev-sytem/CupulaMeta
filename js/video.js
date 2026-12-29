@@ -140,7 +140,7 @@ function keyLabel(key) {
     const c = key.charCodeAt(i);
     readable += c >= 0x20 && c < 0x7f ? key[i] : `[${c.toString(16).padStart(2, '0')}]`;
   }
-  return `Campo (${readable})`;
+  return `Metadado (${readable})`;
 }
 
 function ilstDetail(bytes, dataBox, key) {
@@ -156,7 +156,7 @@ function ilstDetail(bytes, dataBox, key) {
 
 function inspectUdta(bytes, udta, map, inTrack) {
   let found = false;
-  const prefix = inTrack ? 'udta da faixa' : 'udta';
+  const prefixLabel = inTrack ? 'Metadados da faixa' : 'Metadados iTunes';
   for (const box of mp4Children(bytes, udta)) {
     if (box.type === 'meta') {
       let metaFound = false;
@@ -164,7 +164,7 @@ function inspectUdta(bytes, udta, map, inTrack) {
         if (mb.type !== 'ilst') continue;
         const items = mp4Children(bytes, mb);
         if (!items.length) {
-          pushMeta(map, `${prefix}/meta/ilst (metadados)`);
+          pushMeta(map, `${prefixLabel} (udta/meta/ilst)`);
           metaFound = true;
         }
         for (const item of items) {
@@ -173,20 +173,20 @@ function inspectUdta(bytes, udta, map, inTrack) {
           pushMeta(map, keyLabel(item.type), dataBox ? ilstDetail(bytes, dataBox, item.type) : '');
         }
       }
-      if (!metaFound) pushMeta(map, `${prefix}/meta (metadados)`);
+      if (!metaFound) pushMeta(map, `${prefixLabel} (udta/meta)`);
       found = true;
     } else if (box.type === 'chpl') {
       pushMeta(map, 'Capítulos (chpl)');
       found = true;
     } else if (box.type === 'uuid' || box.type === 'XMP_') {
-      pushMeta(map, 'XMP/UUID');
+      pushMeta(map, 'Metadados XMP/UUID');
       found = true;
     } else if (box.type !== 'free' && box.type !== 'skip') {
       pushMeta(map, keyLabel(box.type));
       found = true;
     }
   }
-  if (!found) pushMeta(map, `${prefix} (vazio)`);
+  if (!found) pushMeta(map, inTrack ? 'Bloco de metadados da faixa vazio (udta)' : 'Bloco de metadados vazio (udta)');
 }
 
 const VISUAL_ENTRIES = new Set(['avc1', 'avc3', 'hvc1', 'hev1', 'vp09', 'av01', 'mp4v', 'encv']);
@@ -204,7 +204,7 @@ function uuidLabel(bytes, box) {
     if (hex === C2PA_UUID) return 'JUMBF/C2PA (uuid)';
     if (hex === XMP_UUID) return 'XMP (uuid)';
   }
-  return 'XMP/UUID';
+  return 'Metadados XMP/UUID';
 }
 
 /** Lista compressorname, vendor e SEI do hvcC presentes nas entradas de amostra. */
@@ -216,7 +216,7 @@ function inspectStsd(bytes, box, map) {
     if (size < 8 || p + size > box.end) break;
     const body = p + 8;
     if (VISUAL_ENTRIES.has(type) && size > 86) {
-      if (hasNonZero(bytes, body + 42, body + 74)) pushMeta(map, 'Nome do compressor (compressorname)');
+      if (hasNonZero(bytes, body + 42, body + 74)) pushMeta(map, 'Compressor de vídeo (compressorname)');
       if (hasNonZero(bytes, body + 12, body + 16)) pushMeta(map, 'Identificador do fornecedor (vendor)');
       if (type === 'hvc1' || type === 'hev1') {
         for (const child of mp4Boxes(bytes, p + 86, p + size)) {
@@ -253,7 +253,7 @@ export function analyzeMp4(bytes) {
   const scan = (parent, inTrack) => {
     for (const box of mp4Children(bytes, parent)) {
       if (box.type === 'udta') inspectUdta(bytes, box, map, inTrack);
-      else if (box.type === 'meta') pushMeta(map, inTrack ? 'meta da faixa' : 'meta (metadados)');
+      else if (box.type === 'meta') pushMeta(map, inTrack ? 'Metadados da faixa (meta)' : 'Metadados QuickTime (meta)');
       else if (box.type === 'uuid' || box.type === 'XMP_') pushMeta(map, box.type === 'uuid' ? uuidLabel(bytes, box) : 'XMP');
       else if (box.type === 'chpl') pushMeta(map, 'Capítulos (chpl)');
       else if (box.type === 'stsd') inspectStsd(bytes, box, map);
@@ -262,7 +262,7 @@ export function analyzeMp4(bytes) {
   };
   for (const box of top) {
     if (box.type === 'udta') inspectUdta(bytes, box, map, false);
-    else if (box.type === 'meta') pushMeta(map, 'meta (metadados)');
+    else if (box.type === 'meta') pushMeta(map, 'Metadados QuickTime (meta)');
     else if (box.type === 'uuid' || box.type === 'XMP_') pushMeta(map, box.type === 'uuid' ? uuidLabel(bytes, box) : 'XMP');
     else if (box.type === 'chpl') pushMeta(map, 'Capítulos (chpl)');
   }
@@ -289,11 +289,11 @@ function makeBox(type, parts) {
 }
 
 function dropLabel(type, bytes, box) {
-  if (type === 'udta') return 'udta (metadados QuickTime)';
-  if (type === 'meta') return 'meta (metadados)';
-  if (type === 'uuid') return bytes && box ? uuidLabel(bytes, box) : 'XMP/UUID';
+  if (type === 'udta') return 'Metadados QuickTime (udta)';
+  if (type === 'meta') return 'Metadados QuickTime (meta)';
+  if (type === 'uuid') return bytes && box ? uuidLabel(bytes, box) : 'Metadados XMP/UUID';
   if (type === 'chpl') return 'Capítulos (chpl)';
-  return 'XMP';
+  return 'Metadados XMP';
 }
 
 /**
@@ -364,7 +364,7 @@ function rewriteStsd(bytes, box, removed) {
       if (nameDirty) {
         header.fill(0, 42, 74);
         changed = true;
-        removed.add('Nome do compressor (compressorname)');
+        removed.add('Compressor de vídeo (compressorname)');
       }
       if (type === 'hvc1' || type === 'hev1') {
         for (const child of mp4Boxes(bytes, p + 86, p + size)) {
