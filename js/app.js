@@ -9,6 +9,7 @@
 import { sniffFile } from './sniff.js';
 import { analyzeImage, cleanImage, IMAGE_LIMIT_BYTES } from './images.js';
 import { analyzeVideo, cleanVideo, VIDEO_LIMIT_BYTES } from './video.js';
+import { getLang, t, translate, initI18n } from './i18n.js';
 
 /* ------------------------------------------------------------------ */
 /* Referências da página                                               */
@@ -43,20 +44,30 @@ const CODEC_LABELS = {
 };
 
 const STATE_LABELS = {
-  lendo: 'Lendo',
-  fila: 'Na fila',
-  processando: 'Processando',
-  concluido: 'Limpo',
-  ignorado: 'Ignorado',
-  erro: 'Erro',
+  lendo: ['Lendo', 'Reading'],
+  fila: ['Na fila', 'Queued'],
+  processando: ['Processando', 'Processing'],
+  concluido: ['Limpo', 'Cleaned'],
+  ignorado: ['Ignorado', 'Ignored'],
+  erro: ['Erro', 'Error'],
 };
 
 const DOC_LABELS = {
-  termos: 'Termos de Uso',
-  privacidade: 'Política de Privacidade',
-  creditos: 'Créditos e licenças',
-  ajuda: 'Ajuda e formatos',
+  termos: ['Termos de Uso', 'Terms of Use'],
+  privacidade: ['Política de Privacidade', 'Privacy Policy'],
+  creditos: ['Créditos e licenças', 'Credits and licenses'],
+  ajuda: ['Ajuda e formatos', 'Help and formats'],
 };
+
+function stateLabel(state) {
+  const pair = STATE_LABELS[state];
+  return pair ? t(pair[0], pair[1]) : state;
+}
+
+function docLabel(doc) {
+  const pair = DOC_LABELS[doc];
+  return pair ? t(pair[0], pair[1]) : '';
+}
 
 /* ------------------------------------------------------------------ */
 /* Estado                                                              */
@@ -103,7 +114,8 @@ function formatBytes(n) {
     i++;
   }
   const digits = v >= 100 ? 0 : 1;
-  const text = v.toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const locale = getLang() === 'en' ? 'en-US' : 'pt-BR';
+  const text = v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   return `${text} ${units[i]}`;
 }
 
@@ -210,7 +222,7 @@ function createItem(file) {
   const item = {
     id: nextId++,
     file,
-    name: file.name || 'arquivo',
+    name: file.name || t('arquivo', 'file'),
     size: Number(file.size) || 0,
     kind: '',
     format: '',
@@ -245,14 +257,14 @@ function createItemElement(item) {
         <p class="item__meta"></p>
       </div>
       <span class="item__estado"></span>
-      <button type="button" class="item__remover" title="Remover da fila">×</button>
+      <button type="button" class="item__remover" title="${t('Remover da fila', 'Remove from queue')}">×</button>
     </div>
     <div class="item__corpo">
       <ul class="item__chips"></ul>
       <p class="item__detalhe"></p>
       <p class="item__aviso"></p>
       <p class="item__aviso item__aviso--ok"></p>
-      <div class="item__progresso" role="progressbar" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <div class="item__progresso" role="progressbar" aria-label="${t('Progresso do vídeo', 'Video progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     </div>
     <div class="item__rodape">
       <p class="item__saida"></p>
@@ -297,19 +309,19 @@ function metaLine(item) {
   const a = item.analysis;
   if (a && item.kind === 'image') {
     if (a.width && a.height) parts.push(`${a.width} × ${a.height}`);
-    if (a.orientation && a.orientation > 1) parts.push(`Orientação EXIF ${a.orientation}`);
-    if (a.animated) parts.push(a.frames > 1 ? `${a.frames} quadros` : 'Animado');
+    if (a.orientation && a.orientation > 1) parts.push(`${t('Orientação EXIF', 'EXIF orientation')} ${a.orientation}`);
+    if (a.animated) parts.push(a.frames > 1 ? t(`${a.frames} quadros`, `${a.frames} frames`) : t('Animado', 'Animated'));
   } else if (a && item.kind === 'video') {
     const codec = CODEC_LABELS[a.codec];
     if (codec) parts.push(codec);
   }
-  if (item.state === 'lendo') parts.push('lendo…');
+  if (item.state === 'lendo') parts.push(t('lendo…', 'reading…'));
   return parts.join(' · ');
 }
 
 function metaChipText(meta) {
-  let text = meta.label;
-  if (meta.detail) text += `: ${meta.detail}`;
+  let text = translate(meta.label);
+  if (meta.detail) text += `: ${translate(meta.detail)}`;
   if (meta.count > 1) text += ` ×${meta.count}`;
   return text;
 }
@@ -319,7 +331,9 @@ function chipsFor(item) {
   const metas = (item.analysis && item.analysis.metadata) || [];
   if (item.state === 'fila' || item.state === 'processando' || item.state === 'erro') {
     for (const meta of metas) chips.push({ cls: 'chip--removido', text: metaChipText(meta) });
-    if (item.state === 'fila' && metas.length === 0) chips.push({ cls: 'chip--novo', text: 'Nenhum metadado conhecido' });
+    if (item.state === 'fila' && metas.length === 0) {
+      chips.push({ cls: 'chip--novo', text: t('Nenhum metadado conhecido', 'No known metadata') });
+    }
   } else if (item.state === 'concluido' && item.result) {
     const labels = new Set(metas.map((meta) => meta.label));
     for (const meta of metas) chips.push({ cls: 'chip--removido', text: metaChipText(meta) });
@@ -327,17 +341,19 @@ function chipsFor(item) {
     for (const label of item.result.changes || []) {
       if (!label || labels.has(label) || seen.has(label)) continue;
       seen.add(label);
-      chips.push({ cls: /^(Conversão|Rotação)/i.test(label) ? 'chip--novo' : 'chip--removido', text: label });
+      chips.push({ cls: /^(Conversão|Rotação)/i.test(label) ? 'chip--novo' : 'chip--removido', text: translate(label) });
     }
-    if (chips.length === 0) chips.push({ cls: 'chip--novo', text: 'Nenhum metadado para remover' });
+    if (chips.length === 0) {
+      chips.push({ cls: 'chip--novo', text: t('Nenhum metadado para remover', 'No metadata to remove') });
+    }
   }
   return chips;
 }
 
 function detailFor(item) {
-  if (item.state === 'lendo') return 'Inspecionando o arquivo…';
-  if (item.state === 'processando') return item.statusText || 'Processando…';
-  if (item.state === 'ignorado') return item.reason || 'Arquivo ignorado.';
+  if (item.state === 'lendo') return t('Inspecionando o arquivo…', 'Inspecting file…');
+  if (item.state === 'processando') return translate(item.statusText) || t('Processando…', 'Processing…');
+  if (item.state === 'ignorado') return translate(item.reason) || t('Arquivo ignorado.', 'File ignored.');
   return '';
 }
 
@@ -352,9 +368,11 @@ function renderItem(item) {
   refs.nome.textContent = item.name;
   refs.nome.title = item.name;
   refs.meta.textContent = metaLine(item);
-  refs.estado.textContent = STATE_LABELS[state] || state;
+  refs.estado.textContent = stateLabel(state);
   refs.remover.disabled = isBusy() || state === 'processando';
-  refs.remover.setAttribute('aria-label', `Remover ${item.name} da fila`);
+  refs.remover.title = t('Remover da fila', 'Remove from queue');
+  refs.remover.setAttribute('aria-label', t('Remover {name} da fila', 'Remove {name} from the queue', { name: item.name }));
+  refs.progresso.setAttribute('aria-label', t('Progresso do vídeo', 'Video progress'));
 
   const chips = chipsFor(item);
   refs.chips.replaceChildren(
@@ -372,13 +390,13 @@ function renderItem(item) {
   refs.detalhe.hidden = !detail;
 
   let warning = '';
-  if (state === 'erro') warning = item.errorMessage;
-  else if (state === 'concluido' && item.result) warning = (item.result.warnings || []).join(' ');
+  if (state === 'erro') warning = translate(item.errorMessage);
+  else if (state === 'concluido' && item.result) warning = (item.result.warnings || []).map(translate).join(' ');
   refs.aviso.textContent = warning;
   refs.aviso.hidden = !warning;
   refs.aviso.classList.toggle('item__aviso--erro', state === 'erro');
 
-  const note = state === 'concluido' && item.result ? (item.result.notes || []).join(' ') : '';
+  const note = state === 'concluido' && item.result ? (item.result.notes || []).map(translate).join(' ') : '';
   refs.nota.textContent = note;
   refs.nota.hidden = !note;
 
@@ -398,7 +416,7 @@ function renderItem(item) {
   if (done) {
     const outSize = item.result.bytes.length;
     refs.saida.replaceChildren();
-    refs.saida.append('Saída: ');
+    refs.saida.append(t('Saída: ', 'Output: '));
     const strong = document.createElement('strong');
     strong.textContent = item.outputName;
     refs.saida.append(strong);
@@ -426,7 +444,7 @@ function renderItem(item) {
 function updateProgressUI(item) {
   if (!item.refs || item.state !== 'processando') return;
   if (item.statusText) {
-    item.refs.detalhe.textContent = item.statusText;
+    item.refs.detalhe.textContent = translate(item.statusText);
     item.refs.detalhe.hidden = false;
   }
   if (item.kind === 'video') {
@@ -445,7 +463,7 @@ function updateSummary() {
   if (!resumoFila) return;
   const total = items.length;
   if (!total) {
-    resumoFila.textContent = 'Nenhum arquivo na fila.';
+    resumoFila.textContent = t('Nenhum arquivo na fila.', 'No files in the queue.');
     return;
   }
   const count = (state) => items.filter((item) => item.state === state).length;
@@ -455,14 +473,15 @@ function updateSummary() {
   const prontos = count('concluido');
   const ignorados = count('ignorado');
   const erros = count('erro');
+  const en = getLang() === 'en';
 
-  const parts = [`${total} ${plural(total, 'arquivo', 'arquivos')}`];
-  if (lendo) parts.push('lendo…');
-  if (processando) parts.push('limpeza em andamento');
-  if (naFila) parts.push(`${naFila} na fila`);
-  if (prontos) parts.push(`${prontos} ${plural(prontos, 'pronto', 'prontos')}`);
-  if (erros) parts.push(`${erros} com erro`);
-  if (ignorados) parts.push(`${ignorados} ${plural(ignorados, 'ignorado', 'ignorados')}`);
+  const parts = [en ? `${total} ${plural(total, 'file', 'files')}` : `${total} ${plural(total, 'arquivo', 'arquivos')}`];
+  if (lendo) parts.push(t('lendo…', 'reading…'));
+  if (processando) parts.push(t('limpeza em andamento', 'cleaning in progress'));
+  if (naFila) parts.push(t(`${naFila} na fila`, `${naFila} queued`));
+  if (prontos) parts.push(en ? `${prontos} ${plural(prontos, 'ready', 'ready')}` : `${prontos} ${plural(prontos, 'pronto', 'prontos')}`);
+  if (erros) parts.push(t(`${erros} com erro`, `${erros} failed`));
+  if (ignorados) parts.push(en ? `${ignorados} ${plural(ignorados, 'ignored', 'ignored')}` : `${ignorados} ${plural(ignorados, 'ignorado', 'ignorados')}`);
   resumoFila.textContent = parts.join(' · ');
 }
 
@@ -540,11 +559,11 @@ async function inspectItem(item) {
 function addFiles(fileList) {
   const files = Array.from(fileList || []).filter((file) => file && typeof file.arrayBuffer === 'function');
   if (!files.length) {
-    announce('Nenhum arquivo encontrado.');
+    announce(t('Nenhum arquivo encontrado.', 'No files found.'));
     return;
   }
   if (processing) {
-    announce('Aguarde a limpeza terminar para adicionar mais arquivos.');
+    announce(t('Aguarde a limpeza terminar para adicionar mais arquivos.', 'Wait for cleaning to finish before adding more files.'));
     return;
   }
   addChain = addChain.then(() => addFilesNow(files)).catch(() => {});
@@ -553,7 +572,7 @@ function addFiles(fileList) {
 
 async function addFilesNow(files) {
   if (processing) {
-    announce('Aguarde a limpeza terminar para adicionar mais arquivos.');
+    announce(t('Aguarde a limpeza terminar para adicionar mais arquivos.', 'Wait for cleaning to finish before adding more files.'));
     return;
   }
   adding = true;
@@ -561,7 +580,7 @@ async function addFilesNow(files) {
   try {
     for (const file of files) {
       if (processing) {
-        announce('Aguarde a limpeza terminar para adicionar mais arquivos.');
+        announce(t('Aguarde a limpeza terminar para adicionar mais arquivos.', 'Wait for cleaning to finish before adding more files.'));
         break;
       }
       const item = createItem(file);
@@ -677,9 +696,25 @@ async function processQueue() {
   processing = false;
   refresh();
 
-  if (ok && fail) announce(`Limpeza concluída: ${ok} ${plural(ok, 'pronto', 'prontos')} e ${fail} com erro.`);
-  else if (ok) announce(`Limpeza concluída: ${ok} ${plural(ok, 'arquivo pronto', 'arquivos prontos')}.`);
-  else announce(`Limpeza concluída com erro em ${fail} ${plural(fail, 'arquivo', 'arquivos')}.`);
+  if (ok && fail) {
+    announce(
+      getLang() === 'en'
+        ? `Cleaning finished: ${ok} ready and ${fail} failed.`
+        : `Limpeza concluída: ${ok} ${plural(ok, 'pronto', 'prontos')} e ${fail} com erro.`
+    );
+  } else if (ok) {
+    announce(
+      getLang() === 'en'
+        ? `Cleaning finished: ${ok} ${plural(ok, 'file ready', 'files ready')}.`
+        : `Limpeza concluída: ${ok} ${plural(ok, 'arquivo pronto', 'arquivos prontos')}.`
+    );
+  } else {
+    announce(
+      getLang() === 'en'
+        ? `Cleaning finished with an error in ${fail} ${plural(fail, 'file', 'files')}.`
+        : `Limpeza concluída com erro em ${fail} ${plural(fail, 'arquivo', 'arquivos')}.`
+    );
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -720,9 +755,9 @@ function renderModal() {
   }
   const title = document.getElementById(`doc-${current}-titulo`);
   if (title) modal.setAttribute('aria-labelledby', title.id);
-  if (modalEtiqueta) modalEtiqueta.textContent = `Plenária Meta · ${DOC_LABELS[current]}`;
+  if (modalEtiqueta) modalEtiqueta.textContent = `Plenária Meta · ${docLabel(current)}`;
   const multi = modalStack.length > 1;
-  const label = multi ? 'Voltar um nível' : 'Fechar documento';
+  const label = multi ? t('Voltar um nível', 'Go back one level') : t('Fechar documento', 'Close document');
   if (modalVoltar) modalVoltar.setAttribute('aria-label', label);
   if (modalFechar) modalFechar.setAttribute('aria-label', label);
   if (modalRolagem) modalRolagem.scrollTop = 0;
@@ -776,8 +811,25 @@ function setContato(open) {
   if (!contato || !contatoBotao) return;
   contato.classList.toggle('contato--aberto', open);
   contatoBotao.setAttribute('aria-expanded', open ? 'true' : 'false');
-  contatoBotao.setAttribute('aria-label', open ? 'Fechar opções de contato' : 'Abrir opções de contato');
+  contatoBotao.setAttribute(
+    'aria-label',
+    open
+      ? t('Fechar opções de contato', 'Close contact options')
+      : t('Abrir opções de contato', 'Open contact options')
+  );
   if (contatoOpcoes) contatoOpcoes.setAttribute('aria-hidden', open ? 'false' : 'true');
+}
+
+/** Re-renderiza textos dinâmicos ao trocar o idioma (sem recarregar a página). */
+function handleLanguageChange() {
+  for (const item of items) {
+    if (item.el && item.refs) renderItem(item);
+  }
+  updateSummary();
+  if (modalStack.length) renderModal();
+  if (contato && contatoBotao) {
+    setContato(contatoBotao.getAttribute('aria-expanded') === 'true');
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -786,7 +838,7 @@ function setContato(open) {
 
 function openPicker() {
   if (processing) {
-    announce('Aguarde a limpeza terminar para adicionar mais arquivos.');
+    announce(t('Aguarde a limpeza terminar para adicionar mais arquivos.', 'Wait for cleaning to finish before adding more files.'));
     return;
   }
   if (entradaArquivos) entradaArquivos.click();
@@ -833,7 +885,7 @@ function bindEvents() {
     dragDepth = 0;
     setDragActive(false);
     if (processing) {
-      announce('Aguarde a limpeza terminar para adicionar mais arquivos.');
+      announce(t('Aguarde a limpeza terminar para adicionar mais arquivos.', 'Wait for cleaning to finish before adding more files.'));
       return;
     }
     const files = e.dataTransfer ? e.dataTransfer.files : null;
@@ -850,7 +902,9 @@ function bindEvents() {
     setDragActive(false);
     if (processing || dropzone.contains(e.target)) return;
     const files = e.dataTransfer ? e.dataTransfer.files : null;
-    if (files && files.length) announce('Solte os arquivos dentro do cofre para adicionar à fila.');
+    if (files && files.length) {
+      announce(t('Solte os arquivos dentro do cofre para adicionar à fila.', 'Drop the files inside the vault to add them to the queue.'));
+    }
   });
 
   // Colar com Ctrl+V.
@@ -931,6 +985,8 @@ function bindEvents() {
 
 function init() {
   if (location.protocol === 'file:') return; // O aviso de file:// já é exibido pelo HTML.
+
+  initI18n({ onChange: handleLanguageChange });
 
   anuncios = document.createElement('p');
   anuncios.className = 'visualmente-oculto';

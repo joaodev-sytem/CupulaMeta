@@ -25,7 +25,7 @@ O **Plenária Meta** é um site estático que roda inteiro no seu navegador. Os 
 - **100% local e offline:** nenhum arquivo sai do dispositivo; o site funciona sem enviar nada para a nuvem.
 - **Grátis e sem instalação:** abra o site no navegador e comece a usar; não precisa criar conta.
 - **Sem perda de qualidade:** imagens JPEG com orientação EXIF são giradas sem recodificar; vídeos são remuxados com cópia de fluxo.
-- **Nacional e internacional:** documentação e ferramenta em português do Brasil, com guia completo em inglês para buscas internacionais.
+- **Nacional e internacional:** interface e documentação em português do Brasil e inglês. O seletor de idioma fica no cabeçalho, entre a marca e o menu (globo + sigla PT-BR/EN-USA; padrão PT-BR), e a troca é imediata, sem recarregar a página.
 
 ### O que ele faz
 
@@ -360,7 +360,9 @@ Plenaria-Meta/
 │  ├─ sniff.js                   Reconhecimento de formato pela assinatura do arquivo
 │  ├─ images.js                  Limpeza e análise de JPEG, PNG/APNG, WebP e GIF
 │  ├─ video.js                   Motor local de vídeo + análise/pós-processamento MP4/MOV/WebM/MKV
-│  └─ crc32.js                   Cálculo de CRC-32 próprio (pós-processamento WebM/MKV)
+│  ├─ crc32.js                   Cálculo de CRC-32 próprio (pós-processamento WebM/MKV)
+│  ├─ i18n.js                    Seletor de idioma (PT-BR/EN-USA) e tradução em tempo de execução
+│  └─ i18n-data.js               Textos, atributos e mensagens traduzidos para inglês
 ├─ assets/fonts/                 Fontes locais (Fraunces, Manrope, DM Mono) + licenças OFL
 ├─ vendor/
 │  ├─ ffmpeg/                    FFmpeg.wasm 0.13.0 (motor local de vídeo) + licenças
@@ -486,7 +488,7 @@ O Plenária Meta foi feito para quem procura, no Brasil e em português:
 - **100% local and offline:** no file leaves the device; the site works without sending anything to the cloud.
 - **Free and no installation:** open the site in your browser and start using it; no account is required.
 - **No quality loss:** JPEG images with EXIF orientation are rotated without re-encoding; videos are remuxed with stream copy.
-- **Brazilian and international:** the tool and its primary documentation are in Brazilian Portuguese, with this complete English guide for international searches.
+- **Brazilian and international:** interface and documentation in Brazilian Portuguese and English. The language selector sits in the header, between the brand and the menu (globe + PT-BR/EN-USA label; PT-BR default), and switching is immediate, with no page reload.
 
 ### What it does
 
@@ -589,7 +591,9 @@ Plenaria-Meta/
 │  ├─ sniff.js                   Format detection from the file signature
 │  ├─ images.js                  JPEG, PNG/APNG, WebP, and GIF cleaning and analysis
 │  ├─ video.js                   Local video engine + MP4/MOV/WebM/MKV analysis/post-processing
-│  └─ crc32.js                   Own CRC-32 implementation (WebM/MKV post-processing)
+│  ├─ crc32.js                   Own CRC-32 implementation (WebM/MKV post-processing)
+│  ├─ i18n.js                    Language selector (PT-BR/EN-USA) and runtime translation
+│  └─ i18n-data.js               Texts, attributes, and messages translated to English
 ├─ assets/fonts/                 Local fonts (Fraunces, Manrope, DM Mono) + OFL licenses
 ├─ vendor/
 │  ├─ ffmpeg/                    FFmpeg.wasm 0.13.0 (local video engine) + licenses

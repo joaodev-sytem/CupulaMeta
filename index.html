@@ -124,6 +124,28 @@
           <span class="marca__credito">por Dev Vyctor</span>
         </span>
       </a>
+      <div class="seletor-idioma" id="seletorIdioma">
+        <button type="button" class="seletor-idioma__botao" id="btnIdioma" aria-haspopup="menu" aria-expanded="false" aria-controls="idiomaOpcoes" aria-label="Idioma: Português do Brasil">
+          <svg class="seletor-idioma__globo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="seletor-idioma__sigla" id="idiomaAtual">PT-BR</span>
+          <svg class="seletor-idioma__seta" viewBox="0 0 12 8" aria-hidden="true" focusable="false">
+            <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="seletor-idioma__menu" id="idiomaOpcoes" role="menu" aria-label="Idioma" hidden>
+          <button type="button" class="seletor-idioma__opcao" role="menuitemradio" aria-checked="true" data-idioma="pt" tabindex="-1">
+            <span class="seletor-idioma__opcao-sigla">PT-BR</span>
+            <span class="seletor-idioma__opcao-nome">Português</span>
+          </button>
+          <button type="button" class="seletor-idioma__opcao" role="menuitemradio" aria-checked="false" data-idioma="en" tabindex="-1">
+            <span class="seletor-idioma__opcao-sigla">EN-USA</span>
+            <span class="seletor-idioma__opcao-nome">English</span>
+          </button>
+        </div>
+      </div>
       <nav class="nav" aria-label="Navegação principal">
         <a href="#como-funciona">Como funciona</a>
         <a href="#formatos">Formatos</a>
