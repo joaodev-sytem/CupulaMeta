@@ -1,0 +1,8 @@
+# Plenária Meta - robots.txt
+# © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+# Uso permitido; cópia, plágio e clonagem proibidos (LICENSE). Estes termos valem pelo simples acesso ou uso.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://joaodev-sytem.github.io/PlenariaMeta/sitemap.xml

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plenária Meta - sitemap.xml
+     © 2026 Plenária Meta · Autoria e titularidade: Dev Vyctor · Todos os direitos reservados.
+     Uso permitido; cópia, plágio e clonagem proibidos (LICENSE). Estes termos valem pelo simples acesso ou uso. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://joaodev-sytem.github.io/PlenariaMeta/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
