@@ -340,7 +340,7 @@ Depois abra `http://localhost:4273` no navegador (ou use `python servidor-local.
 
 ### 3. Contato
 
-No canto inferior direito há um botão flutuante de chat. Ao clicar (ou tocar), sobem as opções **WhatsApp** — (81) 99802-9204, abre `https://wa.me/5581998029204` em nova aba —, **E-mail** (`mailto:adjobs.suporte@gmail.com`) e **YouTube** — `@ocauapablo`, abre `https://www.youtube.com/@ocauapablo` em nova aba. O botão fecha com outro clique, com `Esc` ou clicando fora. O contato só abre o aplicativo ou site de sua escolha quando você clica; o site continua sem enviar nada sozinho.
+No canto inferior direito há um botão flutuante de chat. Ao clicar (ou tocar), sobem as opções **WhatsApp** — +55 81 7330-0288, abre `https://wa.me/558173300288` em nova aba —, **E-mail** (`mailto:adjobs.suporte@gmail.com`) e **YouTube** — `@ocauapablo`, abre `https://www.youtube.com/@ocauapablo` em nova aba. O botão fecha com outro clique, com `Esc` ou clicando fora. O contato só abre o aplicativo ou site de sua escolha quando você clica; o site continua sem enviar nada sozinho.
 
 ### 4. Requisitos do navegador
 
