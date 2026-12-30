@@ -542,7 +542,7 @@ html.modo-file .aviso-file__credito {
   margin: 0 0 26px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(3.6rem, 11.5vw, 8.8rem);
+  font-size: clamp(3.6rem, 11.2vw, 8.2rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
   color: var(--creme);
